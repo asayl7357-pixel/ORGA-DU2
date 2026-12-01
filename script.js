@@ -1,0 +1,42 @@
+const menuButton = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+const navLinks = document.querySelectorAll('.nav-link');
+
+menuButton?.addEventListener('click', () => {
+  const isOpen = nav.classList.toggle('open');
+  menuButton.setAttribute('aria-expanded', String(isOpen));
+});
+
+navLinks.forEach(link => {
+  link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuButton?.setAttribute('aria-expanded', 'false');
+    navLinks.forEach(item => item.classList.remove('active'));
+    link.classList.add('active');
+  });
+});
+
+document.querySelectorAll('[data-goto]').forEach(link => {
+  link.addEventListener('click', () => {
+    const target = link.getAttribute('data-goto');
+    navLinks.forEach(item => item.classList.toggle('active', item.dataset.page === target));
+  });
+});
+
+const form = document.querySelector('.contact-form');
+form?.addEventListener('submit', event => {
+  event.preventDefault();
+  const note = form.querySelector('.form-note');
+  note.textContent = 'شكراً لتواصلك معنا! تم تجهيز رسالتك، اربطي النموذج ببريد الشركة لاستقبال الرسائل فعلياً.';
+  form.reset();
+});
+
+const sections = document.querySelectorAll('main section[id]');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`));
+    }
+  });
+}, { rootMargin: '-35% 0px -55% 0px' });
+sections.forEach(section => observer.observe(section));
