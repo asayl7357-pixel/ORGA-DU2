@@ -4,32 +4,27 @@
 @media(max-width:900px){.nav{gap:16px}.hero-grid{gap:28px}.split-grid,.services-layout{gap:30px}.contact-grid{gap:30px}}
 @media(max-width:700px){.container{width:min(100% - 30px,540px)}.header-inner{height:70px}.menu-toggle{display:block;order:3}.header-button{display:none}.nav{display:none;position:absolute;top:70px;right:0;left:0;padding:18px 25px;background:white;border-bottom:1px solid var(--line);box-shadow:var(--shadow);flex-direction:column;align-items:stretch;gap:14px}.nav.open{display:flex}.hero{padding-top:38px}.hero-grid,.split-grid,.services-layout,.contact-grid{grid-template-columns:1fr}.hero-art{order:-1}.hero-art img{height:260px}.hero h1{font-size:39px}.hero h2{font-size:18px}.section{padding:65px 0}.stats{grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}.stat{border:0}.stat:last-child{grid-column:1/-1}.product-grid{grid-template-columns:1fr}.product-card>img{height:220px}.about-art img,.services-art img{max-height:300px}.values{grid-template-columns:1fr}.contact-banner-inner{align-items:flex-start;flex-direction:column}.contact-banner h2{font-size:25px}.footer-inner{flex-direction:column;text-align:center}.contact-form{padding:20px}}
 /* Product Slider */
-.product-grid {
-    display: flex;
-    overflow: hidden;
+.hero-art {
     position: relative;
-    gap: 22px;
+    width: 100%;
+    min-height: 400px;
 }
 
-.product-card {
-    flex: 0 0 100%;
-    min-width: 100%;
-    transition: transform 0.5s ease;
+.hero-slider {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+    border-radius: 20px;
 }
 
-.slider-controls {
-    display: flex;
-    justify-content: center;
-    gap: 15px;
-    margin-top: 25px;
+.hero-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
-.slider-controls button {
-    background: #173b70;
-    color: white;
-    border: none;
-    padding: 12px 20px;
-    border-radius: 50%;
-    cursor: pointer;
-    font-size: 18px;
+.hero-slide.active {
+    display: block;
 }
