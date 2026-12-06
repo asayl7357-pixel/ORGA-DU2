@@ -78,22 +78,17 @@ if (productCards.length && prevSlide && nextSlide) {
         showProductSlide(currentSlide - 1);
         startSlider();
     });
-}
-// ORGA DU Hero Slider
+// ORGA DU Automatic Hero Slider
 const heroSlides = document.querySelectorAll(".hero-slide");
 
-let heroCurrentSlide = 0;
+let heroSlideIndex = 0;
 
 if (heroSlides.length > 1) {
   setInterval(() => {
-    heroSlides[heroCurrentSlide].classList.remove("active");
+    heroSlides[heroSlideIndex].classList.remove("active");
 
-    heroCurrentSlide++;
+    heroSlideIndex = (heroSlideIndex + 1) % heroSlides.length;
 
-    if (heroCurrentSlide >= heroSlides.length) {
-      heroCurrentSlide = 0;
-    }
-
-    heroSlides[heroCurrentSlide].classList.add("active");
+    heroSlides[heroSlideIndex].classList.add("active");
   }, 3000);
 }
