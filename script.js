@@ -40,3 +40,42 @@ const observer = new IntersectionObserver(entries => {
   });
 }, { rootMargin: '-35% 0px -55% 0px' });
 sections.forEach(section => observer.observe(section));
+// Product Slider
+const productCards = document.querySelectorAll(".product-card");
+const prevSlide = document.getElementById("prevSlide");
+const nextSlide = document.getElementById("nextSlide");
+
+let currentSlide = 0;
+let sliderTimer;
+
+function showProductSlide(index) {
+    if (!productCards.length) return;
+
+    currentSlide = (index + productCards.length) % productCards.length;
+
+    productCards.forEach((card, i) => {
+        card.style.display = i === currentSlide ? "block" : "none";
+    });
+}
+
+function startSlider() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(() => {
+        showProductSlide(currentSlide + 1);
+    }, 4000);
+}
+
+if (productCards.length && prevSlide && nextSlide) {
+    showProductSlide(0);
+    startSlider();
+
+    nextSlide.addEventListener("click", () => {
+        showProductSlide(currentSlide + 1);
+        startSlider();
+    });
+
+    prevSlide.addEventListener("click", () => {
+        showProductSlide(currentSlide - 1);
+        startSlider();
+    });
+}
