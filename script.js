@@ -79,3 +79,21 @@ if (productCards.length && prevSlide && nextSlide) {
         startSlider();
     });
 }
+// ORGA DU Hero Slider
+const heroSlides = document.querySelectorAll(".hero-slide");
+
+let heroCurrentSlide = 0;
+
+if (heroSlides.length > 1) {
+  setInterval(() => {
+    heroSlides[heroCurrentSlide].classList.remove("active");
+
+    heroCurrentSlide++;
+
+    if (heroCurrentSlide >= heroSlides.length) {
+      heroCurrentSlide = 0;
+    }
+
+    heroSlides[heroCurrentSlide].classList.add("active");
+  }, 3000);
+}
