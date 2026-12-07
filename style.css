@@ -263,7 +263,8 @@ footer p { color: var(--muted); font-size: 12px; }
 
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
-  }<section class="services-page" id="services" dir="rtl">
+  }
+  <section class="services-page" id="services" dir="rtl">
   <!-- مقدمة الخدمات -->
   <div class="services-hero">
     <span class="services-tag">خدماتنا</span>
