@@ -520,6 +520,22 @@ footer p { color: var(--muted); font-size: 12px; }
 @media (max-width: 900px) {
   .contact-cards,
   .form-row {
+    @media (min-width: 901px) {
+  .main-about {
+    order: 2; /* يجعل بطاقة "من نحن" في الجهة اليمنى */
+  }
+
+  .about-side-cards {
+    order: 1; /* يجعل بطاقتي "رؤيتنا" و"رسالتنا" في الجهة اليسرى */
+  }
+}
+
+.about-box h3,
+.about-box h4,
+.about-box p,
+.about-hero-text {
+  text-align: right;
+}
     grid-template-columns: 1fr;
   }
 }
