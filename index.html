@@ -165,15 +165,89 @@
       <div class="why-item">شريك تقني يدعم نمو أعمالك</div>
     </div>
   </div>
-</section>
-    <section class="contact-section" id="contact">
-      <div>
-        <div class="section-kicker">تواصل معنا</div>
-        <h2>لنبدأ<br><span>رحلتك الرقمية</span></h2>
-        <p>يسعدنا التواصل معك والإجابة عن استفساراتك.</p>
+<section class="contact-page" id="contact" dir="rtl">
+  <!-- العنوان والنبذة -->
+  <div class="contact-hero">
+    <span class="contact-kicker">نحن هنا دائمًا</span>
+    <h2>تواصل معنا</h2>
+    <p>نحن سعداء بالتواصل معك والإجابة على استفساراتك ومساعدتك في كل ما تحتاجه.</p>
+  </div>
+
+  <!-- بطاقات معلومات التواصل الثلاث -->
+  <div class="contact-cards">
+    <div class="contact-card">
+      <div class="contact-icon">📍</div>
+      <h3>موقعنا</h3>
+      <p>مكة المكرمة<br>المملكة العربية السعودية</p>
+      <a href="#contact-form" class="contact-link">عرض الموقع على الخريطة ←</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">📞</div>
+      <h3>رقم الجوال</h3>
+      <p dir="ltr">+966 55 589 2917<br>+966 12 541 1115</p>
+      <a href="tel:+966555892917" class="contact-link">اتصل بنا ←</a>
+    </div>
+
+    <div class="contact-card">
+      <div class="contact-icon">✉️</div>
+      <h3>البريد الإلكتروني</h3>
+      <p dir="ltr">info@orga-du.com</p>
+      <a href="mailto:info@orga-du.com" class="contact-link">راسلنا عبر البريد ←</a>
+    </div>
+  </div>
+
+  <!-- نموذج أرسل لنا رسالة -->
+  <div class="contact-form-box" id="contact-form">
+    <span class="contact-kicker">أرسل لنا رسالة</span>
+    <h3>أخبرنا بما تحتاجه وسنقوم بالرد عليك في أقرب وقت ممكن.</h3>
+
+    <form class="orga-form" onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح، سنتواصل معك قريبًا.');">
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fullName">الاسم الكامل *</label>
+          <input type="text" id="fullName" name="fullName" placeholder="أدخل اسمك الكامل" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">البريد الإلكتروني *</label>
+          <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+        </div>
       </div>
-      <a class="primary-button" href="mailto:info@orgadu.com">راسلنا الآن <span>←</span></a>
-    </section>
+
+      <div class="form-field">
+        <label for="phone">رقم الجوال *</label>
+        <input type="tel" id="phone" name="phone" placeholder="+966 5X XXX XXXX" required>
+      </div>
+
+      <div class="form-field">
+        <label for="message">رسالتك *</label>
+        <textarea id="message" name="message" rows="4" placeholder="اكتب تفاصيل استفسارك أو طلبك..." required></textarea>
+      </div>
+
+      <button type="submit" class="send-btn">إرسال رسالة ✈</button>
+    </form>
+  </div>
+
+  <!-- شريط أسفل القسم: تواصل معنا وشارات الجهات -->
+  <div class="contact-bottom-bar">
+    <div class="contact-badges">
+      <span class="badge-pill">رؤية Vision 2030</span>
+      <span class="badge-pill">VAT ضريبة القيمة المضافة</span>
+      <span class="badge-pill">هيئة الزكاة والضريبة والجمارك</span>
+    </div>
+
+    <div class="social-box">
+      <span>تواصل معنا</span>
+      <div class="social-icons">
+        <a href="mailto:info@orga-du.com" aria-label="البريد الإلكتروني">✉️</a>
+        <a href="#contact" aria-label="إكس">𝕏</a>
+        <a href="#contact" aria-label="الموقع">🌐</a>
+        <a href="tel:+966555892917" aria-label="اتصال">📞</a>
+      </div>
+    </div>
+  </div>
+</section>
   </main>
 
   <footer><a class="logo" href="#home">ORGA<span>DU</span></a><p>© ORGADU — جميع الحقوق محفوظة</p></footer>
