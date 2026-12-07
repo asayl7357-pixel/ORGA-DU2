@@ -20,7 +20,7 @@ a { color: inherit; text-decoration: none; }
 .header-cta, .primary-button { background: var(--navy); color: #fff; padding: 13px 22px; border-radius: 9px; font-size: 13px; display: inline-flex; align-items: center; gap: 18px; transition: .25s; }
 .header-cta:hover, .primary-button:hover { background: var(--blue); transform: translateY(-2px); }
 .menu-toggle { display: none; border: 0; background: transparent; font-size: 25px; color: var(--navy); }
-.hero { min-height: 590px; position: relative; display: flex; align-items: center; overflow: hidden; color: #fff; background: #17355f url("png/الرئيسيه.png") center/cover no-repeat; transition: background-image .5s ease; }
+.hero { min-height: 590px; position: relative; display: flex; align-items: center; overflow: hidden; color: #fff; background: #17355f;("png/الرئيسيه.png") center/cover no-repeat; transition: background-image .5s ease; }
 .hero-shade { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(9,27,57,.86), rgba(9,27,57,.58) 48%, rgba(9,27,57,.12)); }
 .hero-content { position: relative; z-index: 1; width: min(650px, 86%); margin-right: 9%; padding: 70px 0 105px; }
 .eyebrow, .section-kicker { color: #65b5d7; font-size: 13px; font-weight: 600; margin: 0 0 20px; }
