@@ -131,15 +131,15 @@ nav a.active {
 }
 
 .slide-2 {
-    background-image: linear-gradient(to left, rgba(6, 78, 59, 0.92) 35%, rgba(6, 78, 59, 0.3) 100%), url('p-02.jpg');
+    background-image: linear-gradient(to left, rgba(6, 78, 59, 0.92) 35%, rgba(6, 78, 59, 0.3) 100%), url('slide2.jpg');
 }
 
 .slide-3 {
-    background-image: linear-gradient(to left, rgba(120, 53, 15, 0.90) 35%, rgba(120, 53, 15, 0.3) 100%), url('p03.jpg');
+    background-image: linear-gradient(to left, rgba(120, 53, 15, 0.90) 35%, rgba(120, 53, 15, 0.3) 100%), url('slide3.jpg');
 }
 
 .slide-4 {
-    background-image: linear-gradient(to left, rgba(20, 83, 45, 0.92) 35%, rgba(20, 83, 45, 0.3) 100%), url('p04.jpg');
+    background-image: linear-gradient(to left, rgba(20, 83, 45, 0.92) 35%, rgba(20, 83, 45, 0.3) 100%), url('slide4.jpg');
 }
 
 .slide-bg .content {
