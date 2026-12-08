@@ -53,3 +53,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // بدء التشغيل التلقائي كل 4 ثواني
     slideInterval = setInterval(nextSlide, slideIntervalTime);
 });
+document.querySelectorAll('.orga-navy-btn').forEach(function (button) {
+    button.addEventListener('click', function () {
+        const targetUrl = this.getAttribute('data-target');
+        if (targetUrl) {
+            window.location.href = targetUrl;
+        }
+    });
+});
