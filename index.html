@@ -5,253 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orga DU - لحلول الأعمال الذكية</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        body {
-            background-color: #f8fafc;
-            overflow-x: hidden;
-        }
-
-        /* القائمة العلوية (Navbar) */
-        header {
-            background-color: #ffffff;
-            padding: 15px 6%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: relative;
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            font-size: 24px;
-            font-weight: 800;
-            color: #1e3a8a;
-            text-decoration: none;
-        }
-
-        .logo img {
-            height: 40px;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 600;
-            font-size: 15px;
-            transition: color 0.3s;
-        }
-
-        nav a:hover, nav a.active {
-            color: #2563eb;
-            background: #eff6ff;
-            padding: 6px 14px;
-            border-radius: 6px;
-        }
-
-        .btn-login {
-            background-color: #1e3a8a;
-            color: #ffffff;
-            padding: 8px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 14px;
-            transition: background 0.3s;
-        }
-
-        .btn-login:hover {
-            background-color: #1d4ed8;
-        }
-
-        /* حاوية السلايدر (Slider) */
-        .slider-container {
-            position: relative;
-            width: 100%;
-            height: calc(100vh - 75px);
-            min-height: 550px;
-            overflow: hidden;
-        }
-
-        .slide {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.8s ease-in-out, visibility 0.8s;
-            display: flex;
-            align-items: center;
-            padding: 0 6%;
-        }
-
-        .slide.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        /* تنسيق الشريحة الأولى (خلفية فاتحة وصورة جانبية) */
-        .slide-1 {
-            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
-            justify-content: space-between;
-            flex-wrap: wrap;
-        }
-
-        .slide-1 .content {
-            max-width: 50%;
-            color: #1e293b;
-        }
-
-        .slide-1 .image-box {
-            width: 45%;
-        }
-
-        .slide-1 .image-box img {
-            width: 100%;
-            border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
-        }
-
-        /* تنسيق الشرائح 2، 3، 4 (صورة خلفية كاملة مع تدرج لوني) */
-        .slide-bg {
-            background-size: cover;
-            background-position: center;
-            color: #ffffff;
-        }
-
-        .slide-2 {
-            background-image: linear-gradient(to left, rgba(6, 78, 59, 0.92) 35%, rgba(6, 78, 59, 0.3) 100%), url('slide2.jpg');
-        }
-
-        .slide-3 {
-            background-image: linear-gradient(to left, rgba(120, 53, 15, 0.90) 35%, rgba(120, 53, 15, 0.3) 100%), url('slide3.jpg');
-        }
-
-        .slide-4 {
-            background-image: linear-gradient(to left, rgba(20, 83, 45, 0.92) 35%, rgba(20, 83, 45, 0.3) 100%), url('slide4.jpg');
-        }
-
-        .slide-bg .content {
-            max-width: 550px;
-        }
-
-        /* النصوص والأزرار داخل الشرائح */
-        .badge {
-            display: inline-block;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 15px;
-        }
-
-        .slide-1 .badge { background: #dbeafe; color: #1d4ed8; }
-        .slide-2 .badge { background: rgba(255,255,255,0.15); color: #a7f3d0; }
-        .slide-3 .badge { background: rgba(255,255,255,0.15); color: #fde68a; }
-        .slide-4 .badge { background: rgba(255,255,255,0.15); color: #bbf7d0; }
-
-        h1 {
-            font-size: 38px;
-            font-weight: 800;
-            line-height: 1.3;
-            margin-bottom: 15px;
-        }
-
-        p.desc {
-            font-size: 16px;
-            line-height: 1.7;
-            margin-bottom: 25px;
-            opacity: 0.9;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 15px;
-        }
-
-        .btn {
-            padding: 12px 26px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 15px;
-            cursor: pointer;
-            border: none;
-            transition: transform 0.2s, opacity 0.2s;
-        }
-
-        .btn:hover {
-            transform: translateY(-2px);
-            opacity: 0.95;
-        }
-
-        .btn-primary-1 { background: #1e3a8a; color: #fff; }
-        .btn-secondary-1 { background: #fff; color: #1e3a8a; border: 1px solid #cbd5e1; }
-
-        .btn-primary-2 { background: #10b981; color: #fff; }
-        .btn-primary-3 { background: #d97706; color: #fff; }
-        .btn-primary-4 { background: #22c55e; color: #fff; }
-        .btn-glass { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
-
-        /* مؤشرات التنقل السفلية (Dots) */
-        .dots {
-            position: absolute;
-            bottom: 25px;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            gap: 10px;
-            z-index: 50;
-        }
-
-        .dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: rgba(148, 163, 184, 0.5);
-            cursor: pointer;
-            transition: all 0.3s;
-        }
-
-        .dot.active {
-            width: 30px;
-            border-radius: 10px;
-            background: #2563eb;
-        }
-
-        /* تجاوب الشاشات الصغيرة */
-        @media (max-width: 768px) {
-            nav ul { display: none; }
-            .slide-1 .content, .slide-1 .image-box { max-width: 100%; width: 100%; }
-            .slide-1 .image-box { margin-top: 20px; }
-            h1 { font-size: 28px; }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- الهيدر الثابت -->
     <header>
         <a href="#" class="logo">
-            <!-- استبدل الرابط بصورة الشعار الخاصة بك -->
             <span>Orga DU</span>
         </a>
         <nav>
@@ -267,10 +26,9 @@
         <a href="#login" class="btn-login">تسجيل الدخول</a>
     </header>
 
-    <!-- حاوية الشرائح المتحركة -->
     <div class="slider-container">
 
-        <!-- الشريحة 1: حلول الأعمال -->
+        <!-- الشريحة 1 -->
         <div class="slide slide-1 active">
             <div class="content">
                 <span class="badge">مرحباً بكم في عالم الأعمال الذكية</span>
@@ -286,7 +44,7 @@
             </div>
         </div>
 
-        <!-- الشريحة 2: العيادات والمستشفيات -->
+        <!-- الشريحة 2 -->
         <div class="slide slide-bg slide-2">
             <div class="content">
                 <span class="badge">منصة متكاملة لإدارة الرعاية الصحية</span>
@@ -299,7 +57,7 @@
             </div>
         </div>
 
-        <!-- الشريحة 3: شركات المقاولات -->
+        <!-- الشريحة 3 -->
         <div class="slide slide-bg slide-3">
             <div class="content">
                 <span class="badge">منصة متخصصة لإدارة المشاريع والمقاولات</span>
@@ -312,7 +70,7 @@
             </div>
         </div>
 
-        <!-- الشريحة 4: الحجوزات والاشتراكات -->
+        <!-- الشريحة 4 -->
         <div class="slide slide-bg slide-4">
             <div class="content">
                 <span class="badge">منصة متكاملة للحجوزات والاشتراكات +300 نشاط</span>
@@ -325,58 +83,14 @@
             </div>
         </div>
 
-        <!-- النقاط السفلية للتنقل اليدوي -->
         <div class="dots">
-            <div class="dot active" onclick="goToSlide(0)"></div>
-            <div class="dot" onclick="goToSlide(1)"></div>
-            <div class="dot" onclick="goToSlide(2)"></div>
-            <div class="dot" onclick="goToSlide(3)"></div>
+            <div class="dot active"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
         </div>
 
     </div>
 
-    <!-- كود الجافاسكريبت للتبديل كل 4 ثواني -->
-    <script>
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.dot');
-        let currentSlide = 0;
-        const slideIntervalTime = 4000; // 4000 مللي ثانية = 4 ثواني
-        let slideInterval;
-
-        function showSlide(index) {
-            slides.forEach((slide, i) => {
-                slide.classList.remove('active');
-                dots[i].classList.remove('active');
-            });
-            slides[index].classList.add('active');
-            dots[index].classList.add('active');
-            currentSlide = index;
-        }
-
-        function nextSlide() {
-            let next = (currentSlide + 1) % slides.length;
-            showSlide(next);
-        }
-
-        function goToSlide(index) {
-            showSlide(index);
-            resetTimer(); // إعادة ضبط المؤقت عند الضغط يدوياً
-        }
-
-        function resetTimer() {
-            clearInterval(slideInterval);
-            slideInterval = setInterval(nextSlide, slideIntervalTime);
-        }
-
-        // تشغيل المؤقت التلقائي عند فتح الصفحة
-        slideInterval = setInterval(nextSlide, slideIntervalTime);
-    </script>
-
-</body>
-</html>
-  </main>
-
-  <footer><a class="logo" href="#home">ORGA<span>DU</span></a><p>© ORGADU — جميع الحقوق محفوظة</p></footer>
-  <script src="script.js"></script>
 </body>
 </html>
