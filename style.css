@@ -264,33 +264,6 @@ footer p { color: var(--muted); font-size: 12px; }
   .values-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  <section class="services-page" id="services" dir="rtl">
-  <!-- مقدمة الخدمات -->
-  <div class="services-hero">
-    <span class="services-tag">خدماتنا</span>
-    <h2>حلول متكاملة <span>لدعم نمو أعمالك</span></h2>
-    <p>نقدم مجموعة من الخدمات التقنية المصممة خصيصًا لتلبية احتياجاتك وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.</p>
-    <a href="#services-grid" class="primary-button">اكتشف خدماتنا <span>←</span></a>
-  </div>
-
-  <!-- بطاقات الخدمات -->
-  <div class="services-grid" id="services-grid">
-    <div class="service-card">
-      <h3>الدعم الفني</h3>
-      <p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-
-    <div class="service-card">
-      <h3>تهيئة الأنظمة</h3>
-      <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-
-    <div class="service-card">
-      <h3>الاستشارات التقنية</h3>
-      <p>استشارات متخصصة تساعدك في اتخاذ القرار التقني الأمثل.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
     </div>
 
     <div class="service-card">
@@ -538,4 +511,22 @@ footer p { color: var(--muted); font-size: 12px; }
 }
     grid-template-columns: 1fr;
   }
+}
+/* توسيط قسم خدماتنا */
+.services-page {
+    width: 100%;
+    text-align: center;
+}
+
+.services-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.services-grid {
+    justify-content: center;
+    justify-items: center;
+    margin: 0 auto;
 }
