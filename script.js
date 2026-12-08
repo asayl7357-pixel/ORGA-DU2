@@ -12,3 +12,19 @@
  document.querySelector('.hamb')?.addEventListener('click',()=>document.querySelector('.nav')?.classList.toggle('open'));
  document.querySelector('#contactForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent(f.get('subject')||'رسالة من موقع ORGA DU');const body=encodeURIComponent(`الاسم: ${f.get('name')}\nالبريد: ${f.get('email')}\nالجوال: ${f.get('phone')}\n\nالرسالة:\n${f.get('message')}`);document.querySelector('#formStatus').textContent='سيتم فتح تطبيق البريد لإرسال رسالتك.';location.href=`mailto:info@orga-du.com?subject=${subject}&body=${body}`;});
 })();
+const heroImages = [
+  "assets/images/dashboard-orga.png",
+  "assets/images/medical.jpg",
+  "assets/images/construction.jpg",
+  "assets/images/hero-bookings.jpg"
+];
+
+let currentHeroIndex = 0;
+const heroImage = document.getElementById("heroImage");
+
+if (heroImage) {
+  setInterval(() => {
+    currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+    heroImage.src = heroImages[currentHeroIndex];
+  }, 4000);
+}
