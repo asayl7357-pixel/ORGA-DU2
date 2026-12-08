@@ -1,253 +1,379 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ORGA DU | حلول تقنية متكاملة</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orga DU - لحلول الأعمال الذكية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            overflow-x: hidden;
+        }
+
+        /* القائمة العلوية (Navbar) */
+        header {
+            background-color: #ffffff;
+            padding: 15px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e3a8a;
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #475569;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover, nav a.active {
+            color: #2563eb;
+            background: #eff6ff;
+            padding: 6px 14px;
+            border-radius: 6px;
+        }
+
+        .btn-login {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #1d4ed8;
+        }
+
+        /* حاوية السلايدر (Slider) */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: calc(100vh - 75px);
+            min-height: 550px;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.8s ease-in-out, visibility 0.8s;
+            display: flex;
+            align-items: center;
+            padding: 0 6%;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* تنسيق الشريحة الأولى (خلفية فاتحة وصورة جانبية) */
+        .slide-1 {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .slide-1 .content {
+            max-width: 50%;
+            color: #1e293b;
+        }
+
+        .slide-1 .image-box {
+            width: 45%;
+        }
+
+        .slide-1 .image-box img {
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+
+        /* تنسيق الشرائح 2، 3، 4 (صورة خلفية كاملة مع تدرج لوني) */
+        .slide-bg {
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+        }
+
+        .slide-2 {
+            background-image: linear-gradient(to left, rgba(6, 78, 59, 0.92) 35%, rgba(6, 78, 59, 0.3) 100%), url('slide2.jpg');
+        }
+
+        .slide-3 {
+            background-image: linear-gradient(to left, rgba(120, 53, 15, 0.90) 35%, rgba(120, 53, 15, 0.3) 100%), url('slide3.jpg');
+        }
+
+        .slide-4 {
+            background-image: linear-gradient(to left, rgba(20, 83, 45, 0.92) 35%, rgba(20, 83, 45, 0.3) 100%), url('slide4.jpg');
+        }
+
+        .slide-bg .content {
+            max-width: 550px;
+        }
+
+        /* النصوص والأزرار داخل الشرائح */
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .slide-1 .badge { background: #dbeafe; color: #1d4ed8; }
+        .slide-2 .badge { background: rgba(255,255,255,0.15); color: #a7f3d0; }
+        .slide-3 .badge { background: rgba(255,255,255,0.15); color: #fde68a; }
+        .slide-4 .badge { background: rgba(255,255,255,0.15); color: #bbf7d0; }
+
+        h1 {
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 15px;
+        }
+
+        p.desc {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            opacity: 0.9;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 26px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.2s, opacity 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            opacity: 0.95;
+        }
+
+        .btn-primary-1 { background: #1e3a8a; color: #fff; }
+        .btn-secondary-1 { background: #fff; color: #1e3a8a; border: 1px solid #cbd5e1; }
+
+        .btn-primary-2 { background: #10b981; color: #fff; }
+        .btn-primary-3 { background: #d97706; color: #fff; }
+        .btn-primary-4 { background: #22c55e; color: #fff; }
+        .btn-glass { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+
+        /* مؤشرات التنقل السفلية (Dots) */
+        .dots {
+            position: absolute;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 50;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(148, 163, 184, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            width: 30px;
+            border-radius: 10px;
+            background: #2563eb;
+        }
+
+        /* تجاوب الشاشات الصغيرة */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            .slide-1 .content, .slide-1 .image-box { max-width: 100%; width: 100%; }
+            .slide-1 .image-box { margin-top: 20px; }
+            h1 { font-size: 28px; }
+        }
+    </style>
 </head>
 <body>
-  <header class="site-header">
-    <a class="logo" href="#home">ORGA<span>DU</span></a>
-    <nav class="main-nav" id="mainNav">
-      <a class="active" href="#home">الرئيسية</a>
-      <a href="#about">عن ORGA</a>
-      <a href="#services">خدماتنا</a>
-      <a href="#contact">تواصل معنا</a>
-    </nav>
-    <a class="header-cta" href="#contact">ابدأ تجربتك</a>
-    <button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة">☰</button>
-  </header>
 
-  <main>
-    <!-- الصفحة الرئيسية: تتغير الصورة والعناوين معاً تلقائياً -->
-    <section class="hero" id="home">
-      <div class="hero-shade"></div>
-      <div class="hero-content">
-        <p class="eyebrow" id="slideEyebrow">حلول تقنية متكاملة</p>
-        <h1 id="slideTitle">نطوّر أعمالك<br>بحلول رقمية ذكية</h1>
-        <p class="hero-description" id="slideDescription">
-          حلول تقنية متكاملة تساعدك على إدارة أعمالك بكفاءة وسهولة.
-        </p>
-        <a class="primary-button" href="#services">اكتشف خدماتنا <span>←</span></a>
-      </div>
-      <div class="slider-controls">
-        <button id="prevSlide" aria-label="الشريحة السابقة">›</button>
-        <div class="slider-dots" id="sliderDots"></div>
-        <button id="nextSlide" aria-label="الشريحة التالية">‹</button>
-      </div>
-      <div class="slide-count"><span id="currentSlide">01</span> / 03</div>
-    </section>
+    <!-- الهيدر الثابت -->
+    <header>
+        <a href="#" class="logo">
+            <!-- استبدل الرابط بصورة الشعار الخاصة بك -->
+            <span>Orga DU</span>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="#" class="active">الرئيسية</a></li>
+                <li><a href="#about">عن Orga</a></li>
+                <li><a href="#services">خدماتنا</a></li>
+                <li><a href="#pricing">الأسعار</a></li>
+                <li><a href="#blog">المدونة</a></li>
+                <li><a href="#contact">تواصل معنا</a></li>
+            </ul>
+        </nav>
+        <a href="#login" class="btn-login">تسجيل الدخول</a>
+    </header>
 
- <section class="about-page" id="about" dir="rtl">
-  <!-- القسم العلوي: شريكك المثالي في رحلة النجاح الرقمي -->
-  <div class="about-hero">
-    <div class="about-hero-text">
-      <h2>شريكك المثالي<br><span>في رحلة النجاح الرقمي</span></h2>
-      <p>نقدم حلولًا برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
-    </div>
-    <div class="about-hero-visual">
-      <div class="code-card">&lt;/&gt;</div>
-    </div>
-  </div>
+    <!-- حاوية الشرائح المتحركة -->
+    <div class="slider-container">
 
-  <!-- من نحن + رؤيتنا + رسالتنا -->
-  <div class="about-overview">
-    <div class="about-box main-about">
-      <h3>من نحن</h3>
-      <p>شركة ORGA شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
-    </div>
-
-    <div class="about-side-cards">
-      <div class="about-box">
-        <h4>رؤيتنا</h4>
-        <p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
-      </div>
-
-      <div class="about-box">
-        <h4>رسالتنا</h4>
-        <p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- قيمنا ومبادئنا -->
-  <div class="about-values">
-    <h3 class="center-heading">قيمنا ومبادئنا</h3>
-    <div class="values-grid">
-      <div class="value-item">
-        <div class="value-icon">★</div>
-        <span>التميز</span>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">🤝</div>
-        <span>الشراكة</span>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">📈</div>
-        <span>النمو</span>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">💡</div>
-        <span>الابتكار</span>
-      </div>
-      <div class="value-item">
-        <div class="value-icon">🛡️</div>
-        <span>الأمان</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- رحلتنا + فريقنا + إنجازاتنا -->
-  <div class="about-bottom-grid">
-    <div class="info-card">
-      <h3>رحلتنا</h3>
-      <p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
-      <a href="#services" class="about-btn">اكتشف المزيد ←</a>
-    </div>
-
-    <div class="info-card">
-      <h3>فريقنا</h3>
-      <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
-      <a href="#contact" class="about-btn">تعرف على فريقنا ←</a>
-    </div>
-
-    <div class="info-card">
-      <h3>إنجازاتنا</h3>
-      <p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتأخذ من مكانتنا في عالم التقنية.</p>
-      <a href="#services" class="about-btn">شاهد إنجازاتنا ←</a>
-    </div>
-  </div>
-</section>
-<section class="services-page" id="services" dir="rtl">
-  <!-- مقدمة الخدمات -->
-  <div class="services-hero">
-    <span class="services-tag">خدماتنا</span>
-    <h2>حلول متكاملة <span>لدعم نمو أعمالك</span></h2>
-    <p>نقدم مجموعة من الخدمات التقنية المصممة خصيصًا لتلبية احتياجاتك وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.</p>
-    <a href="#services-grid" class="primary-button">اكتشف خدماتنا <span>←</span></a>
-  </div>
-
-  <!-- بطاقات الخدمات -->
-  <div class="services-grid" id="services-grid">
-    <div class="service-card">
-      <h3>الدعم الفني</h3>
-      <p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-
-    <div class="service-card">
-      <h3>تهيئة الأنظمة</h3>
-      <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-
-    <div class="service-card">
-      <h3>الاستشارات التقنية</h3>
-      <p>استشارات متخصصة تساعدك في اتخاذ القرار التقني الأمثل.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-
-    <div class="service-card">
-      <h3>التدريب</h3>
-      <p>برامج تدريبية عملية لتمكين فريقك من استخدام الأنظمة بكفاءة.</p>
-      <a href="#contact" class="service-link">معرفة المزيد ←</a>
-    </div>
-  </div>
-
-  <!-- لماذا ORGA DU -->
-  <div class="why-orga">
-    <h3>لماذا ORGA DU</h3>
-    <div class="why-grid">
-      <div class="why-item">أمان عالي وموثوقية تامة</div>
-      <div class="why-item">دعم سريع ومستمر</div>
-      <div class="why-item">خبرة متكاملة في حلول الأعمال</div>
-      <div class="why-item">شريك تقني يدعم نمو أعمالك</div>
-    </div>
-  </div>
-<section class="contact-page" id="contact" dir="rtl">
-  <!-- العنوان والنبذة -->
-  <div class="contact-hero">
-    <span class="contact-kicker">نحن هنا دائمًا</span>
-    <h2>تواصل معنا</h2>
-    <p>نحن سعداء بالتواصل معك والإجابة على استفساراتك ومساعدتك في كل ما تحتاجه.</p>
-  </div>
-
-  <!-- بطاقات معلومات التواصل الثلاث -->
-  <div class="contact-cards">
-    <div class="contact-card">
-      <div class="contact-icon">📍</div>
-      <h3>موقعنا</h3>
-      <p>مكة المكرمة<br>المملكة العربية السعودية</p>
-      <a href="#contact-form" class="contact-link">عرض الموقع على الخريطة ←</a>
-    </div>
-
-    <div class="contact-card">
-      <div class="contact-icon">📞</div>
-      <h3>رقم الجوال</h3>
-      <p dir="ltr">+966 55 589 2917<br>+966 12 541 1115</p>
-      <a href="tel:+966555892917" class="contact-link">اتصل بنا ←</a>
-    </div>
-
-    <div class="contact-card">
-      <div class="contact-icon">✉️</div>
-      <h3>البريد الإلكتروني</h3>
-      <p dir="ltr">info@orga-du.com</p>
-      <a href="mailto:info@orga-du.com" class="contact-link">راسلنا عبر البريد ←</a>
-    </div>
-  </div>
-
-  <!-- نموذج أرسل لنا رسالة -->
-  <div class="contact-form-box" id="contact-form">
-    <span class="contact-kicker">أرسل لنا رسالة</span>
-    <h3>أخبرنا بما تحتاجه وسنقوم بالرد عليك في أقرب وقت ممكن.</h3>
-
-    <form class="orga-form" onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح، سنتواصل معك قريبًا.');">
-      <div class="form-row">
-        <div class="form-field">
-          <label for="fullName">الاسم الكامل *</label>
-          <input type="text" id="fullName" name="fullName" placeholder="أدخل اسمك الكامل" required>
+        <!-- الشريحة 1: حلول الأعمال -->
+        <div class="slide slide-1 active">
+            <div class="content">
+                <span class="badge">مرحباً بكم في عالم الأعمال الذكية</span>
+                <h1>لحلول الأعمال ORGA</h1>
+                <p class="desc">نطلق نظام المحاسبة والمستودعات أون لاين رسمياً في 2026. نركز على ابتكار برامج حديثة ومتكاملة تناسب المشاريع التجارية الكبيرة، ونؤمن بتطوير برامج سهلة الاستخدام وعملية تضمن أعلى كفاءة وتنمية مستدامة.</p>
+                <div class="buttons">
+                    <a href="#trial" class="btn btn-primary-1">ابدأ تجربتك المجانية ←</a>
+                    <a href="#demo" class="btn btn-secondary-1">▶ شاهد العرض التوضيحي</a>
+                </div>
+            </div>
+            <div class="image-box">
+                <img src="slide1.jpg" alt="نظام Orga المحاسبي">
+            </div>
         </div>
 
-        <div class="form-field">
-          <label for="email">البريد الإلكتروني *</label>
-          <input type="email" id="email" name="email" placeholder="example@domain.com" required>
+        <!-- الشريحة 2: العيادات والمستشفيات -->
+        <div class="slide slide-bg slide-2">
+            <div class="content">
+                <span class="badge">منصة متكاملة لإدارة الرعاية الصحية</span>
+                <h1>نظام Orga للعيادات والمستشفيات والمراكز الطبية</h1>
+                <p class="desc">من العيادة التخصصية إلى المستشفى المتكامل: المرضى والمواعيد والملف الطبي والصيدلية والمختبر والطوارئ والعمليات... في منظومة واحدة.</p>
+                <div class="buttons">
+                    <a href="#start-med" class="btn btn-primary-2">ابدأ الآن ←</a>
+                    <a href="#more-med" class="btn btn-glass">معرفة المزيد</a>
+                </div>
+            </div>
         </div>
-      </div>
 
-      <div class="form-field">
-        <label for="phone">رقم الجوال *</label>
-        <input type="tel" id="phone" name="phone" placeholder="+966 5X XXX XXXX" required>
-      </div>
+        <!-- الشريحة 3: شركات المقاولات -->
+        <div class="slide slide-bg slide-3">
+            <div class="content">
+                <span class="badge">منصة متخصصة لإدارة المشاريع والمقاولات</span>
+                <h1>نظام متكامل لشركات المقاولات</h1>
+                <p class="desc">من العقد إلى المستخلصات إلى تسليم المشروع: مستخلصات بالبنود والكميات، لوحة تنفيذ على PDF، ومقاسات منجزه بدقة عالية.</p>
+                <div class="buttons">
+                    <a href="#start-const" class="btn btn-primary-3">ابدأ الآن ←</a>
+                    <a href="#more-const" class="btn btn-glass">معرفة المزيد</a>
+                </div>
+            </div>
+        </div>
 
-      <div class="form-field">
-        <label for="message">رسالتك *</label>
-        <textarea id="message" name="message" rows="4" placeholder="اكتب تفاصيل استفسارك أو طلبك..." required></textarea>
-      </div>
+        <!-- الشريحة 4: الحجوزات والاشتراكات -->
+        <div class="slide slide-bg slide-4">
+            <div class="content">
+                <span class="badge">منصة متكاملة للحجوزات والاشتراكات +300 نشاط</span>
+                <h1>نظام لإدارة الحجوزات والاشتراكات</h1>
+                <p class="desc">منصة سحابية لإدارة الحجوزات، ليالي ذكية، واشتراكات الأندية ومراكز التدريب في مكان واحد.</p>
+                <div class="buttons">
+                    <a href="#start-book" class="btn btn-primary-4">ابدأ الآن ←</a>
+                    <a href="#more-book" class="btn btn-glass">معرفة المزيد</a>
+                </div>
+            </div>
+        </div>
 
-      <button type="submit" class="send-btn">إرسال رسالة ✈</button>
-    </form>
-  </div>
+        <!-- النقاط السفلية للتنقل اليدوي -->
+        <div class="dots">
+            <div class="dot active" onclick="goToSlide(0)"></div>
+            <div class="dot" onclick="goToSlide(1)"></div>
+            <div class="dot" onclick="goToSlide(2)"></div>
+            <div class="dot" onclick="goToSlide(3)"></div>
+        </div>
 
-  <!-- شريط أسفل القسم: تواصل معنا وشارات الجهات -->
-  <div class="contact-bottom-bar">
-    <div class="contact-badges">
-      <span class="badge-pill">رؤية Vision 2030</span>
-      <span class="badge-pill">VAT ضريبة القيمة المضافة</span>
-      <span class="badge-pill">هيئة الزكاة والضريبة والجمارك</span>
     </div>
 
-    <div class="social-box">
-      <span>تواصل معنا</span>
-      <div class="social-icons">
-        <a href="mailto:info@orga-du.com" aria-label="البريد الإلكتروني">✉️</a>
-        <a href="#contact" aria-label="إكس">𝕏</a>
-        <a href="#contact" aria-label="الموقع">🌐</a>
-        <a href="tel:+966555892917" aria-label="اتصال">📞</a>
-      </div>
-    </div>
-  </div>
-</section>
+    <!-- كود الجافاسكريبت للتبديل كل 4 ثواني -->
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const dots = document.querySelectorAll('.dot');
+        let currentSlide = 0;
+        const slideIntervalTime = 4000; // 4000 مللي ثانية = 4 ثواني
+        let slideInterval;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                dots[i].classList.remove('active');
+            });
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            showSlide(next);
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            resetTimer(); // إعادة ضبط المؤقت عند الضغط يدوياً
+        }
+
+        function resetTimer() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(nextSlide, slideIntervalTime);
+        }
+
+        // تشغيل المؤقت التلقائي عند فتح الصفحة
+        slideInterval = setInterval(nextSlide, slideIntervalTime);
+    </script>
+
+</body>
+</html>
   </main>
 
   <footer><a class="logo" href="#home">ORGA<span>DU</span></a><p>© ORGADU — جميع الحقوق محفوظة</p></footer>
