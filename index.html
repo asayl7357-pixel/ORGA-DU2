@@ -93,6 +93,178 @@
     </div>
 
     <script src="script.js"></script>
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section class="orga-hero">
+        <div class="orga-container hero-grid">
+            <div class="hero-content">
+                <h1>شريكك المثالي<br>في رحلة <span class="highlight-text">النجاح الرقمي</span></h1>
+                <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
+            </div>
+            <div class="hero-graphic">
+                <!-- محاكاة بصرية للابتوب والأيقونات السحابية -->
+                <div class="tech-illustration">
+                    <div class="floating-badge badge-cloud"><i class="fa-solid fa-cloud"></i></div>
+                    <div class="floating-badge badge-chart"><i class="fa-solid fa-chart-simple"></i></div>
+                    <div class="floating-badge badge-shield"><i class="fa-solid fa-shield-halved"></i></div>
+                    <div class="laptop-mockup">
+                        <div class="laptop-screen">
+                            <span>&lt;/&gt;</span>
+                        </div>
+                        <div class="laptop-base"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم من نحن + الرؤية والرسالة -->
+    <section class="orga-about-section">
+        <div class="orga-container">
+            <div class="about-text">
+                <h2 class="section-heading">من نحن</h2>
+                <p>شركة ORGA شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
+            </div>
+
+            <div class="vision-mission-grid">
+                <!-- بطاقة رؤيتنا -->
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fa-solid fa-eye"></i>
+                    </div>
+                    <div class="vm-info">
+                        <h3>رؤيتنا</h3>
+                        <p>أن تكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
+                    </div>
+                </div>
+
+                <!-- بطاقة رسالتنا -->
+                <div class="vm-card">
+                    <div class="vm-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div class="vm-info">
+                        <h3>رسالتنا</h3>
+                        <p>تمكين الشركات والمؤسسات من تحقيق أهداف من خلال حلول تقنية متكاملة وفعالة.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم قيمنا ومبادئنا -->
+    <section class="orga-values-section">
+        <div class="orga-container">
+            <div class="centered-title">
+                <span class="line"></span>
+                <h2>قيمنا و مبادئنا</h2>
+                <span class="line"></span>
+            </div>
+
+            <div class="values-grid">
+                <div class="value-card">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>الأمان</span>
+                </div>
+                <div class="value-card">
+                    <i class="fa-regular fa-lightbulb"></i>
+                    <span>الابتكار</span>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>النمو</span>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span>الشراكة</span>
+                </div>
+                <div class="value-card">
+                    <i class="fa-solid fa-star"></i>
+                    <span>التميز</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم رحلتنا -->
+    <section class="orga-journey-section">
+        <div class="orga-container journey-grid">
+            <div class="journey-content">
+                <div class="title-with-line">
+                    <h2>رحلتنا</h2>
+                    <span class="line"></span>
+                </div>
+                <p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
+                <button class="btn-primary" onclick="openModal('journeyModal')">
+                    اكتشف المزيد <i class="fa-solid fa-arrow-left"></i>
+                </button>
+            </div>
+
+            <!-- رسم المسار والراية -->
+            <div class="journey-visual">
+                <div class="roadmap-box">
+                    <svg viewBox="0 0 400 120" class="roadmap-svg">
+                        <path d="M 30 95 Q 180 75 340 30" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+                        <circle cx="50" cy="92" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+                        <circle cx="145" cy="78" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+                        <circle cx="245" cy="56" r="6" fill="#ffffff" stroke="#1e3a8a" stroke-width="3"/>
+                        <circle cx="340" cy="30" r="6" fill="#1e3a8a"/>
+                    </svg>
+                    <i class="fa-solid fa-flag roadmap-flag"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم إنجازاتنا وفريقنا -->
+    <section class="orga-bottom-section">
+        <div class="orga-container two-col-split">
+            <!-- العمود الأول: إنجازاتنا -->
+            <div class="split-box">
+                <div class="split-icon-circle">
+                    <i class="fa-solid fa-trophy"></i>
+                </div>
+                <div class="split-text">
+                    <div class="title-with-line">
+                        <h2>إنجازاتنا</h2>
+                        <span class="line"></span>
+                    </div>
+                    <p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p>
+                    <button class="btn-primary" onclick="openModal('achievementsModal')">
+                        شاهد إنجازاتنا <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- الفاصل العمودي -->
+            <div class="vertical-divider"></div>
+
+            <!-- العمود الثاني: فريقنا -->
+            <div class="split-box">
+                <div class="split-icon-circle">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+                <div class="split-text">
+                    <div class="title-with-line">
+                        <h2>فريقنا</h2>
+                        <span class="line"></span>
+                    </div>
+                    <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات. يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
+                    <button class="btn-primary" onclick="openModal('teamModal')">
+                        تعرف على فريقنا <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- نافذة تفاعلية (Modal) للأزرار -->
+    <div id="orgaModal" class="orga-modal" onclick="closeModalOutside(event)">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</div>
 </body>
 </html>
 
