@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خدماتنا | ORGA DU</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -17,14 +17,13 @@
 :root {
     --navy: #14265f;
     --blue: #078bd0;
-    --bg: #f5f7fa;
+    --bg: #f6f8fb;
 }
 
 body {
-    font-family: Cairo, Tahoma, Arial, sans-serif;
+    font-family: 'Cairo', Tahoma, sans-serif;
     background: var(--bg);
-    color: #172b55;
-    direction: rtl;
+    color: var(--navy);
 }
 
 a {
@@ -35,26 +34,26 @@ a {
 /* HEADER */
 
 .header {
-    height: 112px;
+    min-height: 105px;
     margin: 0 20px;
+    padding: 12px 25px;
+    background: #fff;
     border: 1px solid #53b8ec;
     border-radius: 0 0 15px 15px;
-    background: #f8f9fb;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 22px;
     gap: 20px;
     position: relative;
-    z-index: 30;
+    z-index: 10;
 }
 
 .logo {
-    direction: ltr;
     display: flex;
     align-items: center;
-    gap: 7px;
-    font-size: 32px;
+    gap: 8px;
+    direction: ltr;
+    font-size: 30px;
     font-weight: 800;
     color: var(--navy);
     white-space: nowrap;
@@ -65,21 +64,23 @@ a {
 }
 
 .gear {
-    font-size: 42px;
+    font-size: 39px;
     color: var(--blue);
 }
 
 .nav {
     display: flex;
     align-items: center;
-    gap: clamp(12px, 2.4vw, 42px);
-    white-space: nowrap;
+    justify-content: center;
+    gap: clamp(12px, 2.3vw, 35px);
 }
 
 .nav a {
-    font-size: 18px;
-    color: #171717;
-    padding: 15px 0;
+    font-size: 16px;
+    color: #333;
+    padding: 14px 0;
+    white-space: nowrap;
+    transition: .3s;
 }
 
 .nav a:hover,
@@ -88,15 +89,15 @@ a {
 }
 
 .nav a.active {
-    border-bottom: 3px solid var(--navy);
+    border-bottom: 2px solid var(--navy);
 }
 
 .login {
     background: var(--navy);
-    color: #fff;
-    border-radius: 40px;
-    padding: 10px 20px;
-    font-size: 18px;
+    color: white;
+    padding: 10px 19px;
+    border-radius: 30px;
+    font-size: 14px;
     white-space: nowrap;
 }
 
@@ -104,8 +105,8 @@ a {
     display: none;
     border: 0;
     background: transparent;
-    font-size: 26px;
     color: var(--navy);
+    font-size: 27px;
     cursor: pointer;
 }
 
@@ -113,15 +114,13 @@ a {
 
 .hero {
     width: 100%;
-    min-height: 260px;
+    min-height: 340px;
     background:
-        linear-gradient(90deg, rgba(231,242,255,.08), rgba(255,255,255,.35)),
-        url("business-dashboard.png") center/cover no-repeat;
+        linear-gradient(90deg, rgba(235,245,255,.08), rgba(255,255,255,.30)),
+        url("business-dashboard.png") center center / cover no-repeat;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    padding: 25px 8%;
-    direction: rtl;
+    padding: 35px 8%;
 }
 
 .hero-content {
@@ -131,117 +130,117 @@ a {
 
 .hero-label {
     color: #3983c9;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     display: block;
     margin-bottom: 5px;
 }
 
 .hero h1 {
-    font-size: 38px;
+    font-size: clamp(30px, 3.2vw, 43px);
     line-height: 1.5;
-    color: #14265f;
-    margin-bottom: 8px;
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-weight: 800;
 }
 
 .hero h1 span {
-    color: #078bd0;
+    color: var(--blue);
 }
 
 .hero p {
-    font-size: 13px;
+    font-size: 14px;
     line-height: 2;
-    color: #263b61;
-    max-width: 480px;
+    color: #334663;
+    max-width: 540px;
 }
 
 .hero-btn {
     display: inline-block;
-    margin-top: 15px;
-    background: #14265f;
+    margin-top: 17px;
+    background: var(--navy);
     color: white;
-    padding: 9px 23px;
+    padding: 10px 23px;
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 14px;
+    transition: .3s;
 }
 
 .hero-btn:hover {
-    background: #078bd0;
+    background: var(--blue);
 }
 
 /* SERVICES */
 
 .services-section {
-    padding: 15px 5% 25px;
-    background: #f5f7fa;
+    padding: 40px 7% 50px;
+    background: var(--bg);
 }
 
 .section-heading {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
 }
 
-.section-heading .english {
-    color: #8293aa;
-    font-size: 12px;
-    letter-spacing: 3px;
-    direction: ltr;
+.english {
     display: block;
-    margin-bottom: 3px;
+    direction: ltr;
+    color: #8998ad;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
 }
 
 .section-heading h2 {
-    color: #172e62;
-    font-size: 23px;
+    font-size: 28px;
     font-weight: 800;
+    color: var(--navy);
 }
 
 .section-heading p {
-    color: #66758b;
-    font-size: 12px;
-    margin-top: 5px;
+    font-size: 14px;
+    color: #718096;
+    margin-top: 8px;
 }
 
 .services-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 17%;
-    row-gap: 17px;
-    direction: rtl;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 28px;
+    max-width: 1250px;
+    margin: auto;
 }
 
 .service-card {
-    min-height: 92px;
-    background: #e8efff;
+    min-height: 115px;
+    background: #e9effb;
     border-radius: 13px;
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 14px 18px;
-    direction: rtl;
+    gap: 17px;
+    padding: 20px 24px;
     transition: .3s;
 }
 
 .service-card:hover {
     background: #dceaff;
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
 .service-icon {
-    width: 48px;
-    height: 48px;
-    min-width: 48px;
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
     background: #d4e5ff;
-    border-radius: 10px;
+    border-radius: 11px;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
 .service-icon svg {
-    width: 26px;
-    height: 26px;
+    width: 27px;
+    height: 27px;
     stroke: #087fc0;
     fill: none;
     stroke-width: 1.8;
@@ -254,120 +253,105 @@ a {
 }
 
 .service-text h3 {
-    font-size: 15px;
+    font-size: 17px;
     color: #17346c;
-    margin-bottom: 4px;
+    margin-bottom: 5px;
 }
 
 .service-text p {
     color: #65758c;
-    font-size: 10px;
-    line-height: 1.8;
+    font-size: 12px;
+    line-height: 1.9;
 }
 
 .service-text a {
     color: #3288c5;
-    font-size: 10px;
+    font-size: 11px;
     display: inline-block;
-    margin-top: 3px;
+    margin-top: 5px;
 }
 
-/* WHY ORGA DU */
+/* WHY ORGA DU - WITHOUT BLUE STRIP */
 
 .why-section {
-    width: 100%;
-    min-height: 165px;
-    background: #142e79;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
-    overflow: hidden;
-    direction: ltr;
-}
-
-.why-image {
-    width: 35%;
-    min-width: 35%;
-    min-height: 165px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #142e79;
-}
-
-.why-image img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    max-height: 165px;
-    object-fit: contain;
-    object-position: center;
-}
-
-.why-content {
-    width: 65%;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 12px 15px;
-    direction: rtl;
-    background: #142e79;
-}
-
-.why-title {
-    font-size: 17px;
-    font-weight: 800;
+    background: #f6f8fb;
+    padding: 35px 7%;
     text-align: center;
-    margin-bottom: 15px;
-    color: white;
+}
+
+.why-section h2 {
+    color: var(--navy);
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 25px;
 }
 
 .why-features {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    width: 100%;
+    max-width: 1100px;
+    margin: auto;
 }
 
 .why-feature {
-    text-align: center;
-    padding: 0 8px;
-    border-left: 1px solid rgba(255,255,255,.35);
+    padding: 15px;
+    border-left: 1px solid #d5dfed;
 }
 
 .why-feature:last-child {
     border-left: none;
 }
 
-.why-feature svg {
-    width: 34px;
-    height: 34px;
-    stroke: #70caff;
-    fill: none;
-    stroke-width: 1.8;
-    margin-bottom: 5px;
-}
-
-.why-feature p {
-    color: #fff;
-    font-size: 10px;
-    line-height: 1.8;
-}
-
-/* CLOSING BANNER */
-
-.closing-banner {
-    width: 100%;
-    min-height: 190px;
-    background: url("blue-wave.png") center/cover no-repeat;
+.feature-icon {
+    width: 43px;
+    height: 43px;
+    margin: 0 auto 10px;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 25px 15px;
+}
+
+.feature-icon svg {
+    width: 35px;
+    height: 35px;
+    stroke: var(--blue);
+    fill: none;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.why-feature p {
+    color: var(--navy);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* FULL IMAGE */
+
+.full-image {
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.full-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* CLOSING */
+
+.closing-banner {
+    min-height: 220px;
+    width: 100%;
+    background: url("blue-wave.png") center center / cover no-repeat;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
     text-align: center;
-    direction: rtl;
 }
 
 .closing-content {
@@ -376,31 +360,29 @@ a {
 }
 
 .closing-content h2 {
-    font-size: 32px;
-    line-height: 1.7;
-    color: #14265f;
+    color: var(--navy);
+    font-size: clamp(27px, 3vw, 36px);
     font-weight: 800;
-    white-space: nowrap;
-    text-align: center;
+    line-height: 1.7;
+    margin-bottom: 10px;
 }
 
 .closing-content h2 span {
-    color: #078bd0;
+    color: var(--blue);
 }
 
 .closing-content p {
-    font-size: 12px;
+    width: 100%;
     color: #65758b;
-    margin-top: 8px;
-    white-space: nowrap;
-    text-align: center;
+    font-size: 14px;
     line-height: 2;
+    text-align: center;
 }
 
 /* FOOTER */
 
 .footer {
-    padding: 20px 6%;
+    padding: 22px 6%;
     background: #f0f5fc;
     border-top: 1px solid #d5e1f0;
     text-align: center;
@@ -408,70 +390,70 @@ a {
 
 .footer p {
     color: #68758b;
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .footer strong {
-    color: #078bd0;
+    color: var(--blue);
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 1000px) {
-
+@media(max-width:1000px) {
     .header {
-        height: 86px;
+        min-height: 85px;
         margin: 0 10px;
-    }
-
-    .nav {
-        gap: 12px;
-    }
-
-    .nav a {
-        font-size: 14px;
+        padding: 10px 15px;
     }
 
     .logo {
-        font-size: 25px;
+        font-size: 24px;
     }
 
     .gear {
-        font-size: 32px;
+        font-size: 31px;
+    }
+
+    .nav {
+        gap: 13px;
+    }
+
+    .nav a {
+        font-size: 13px;
     }
 
     .login {
-        font-size: 14px;
+        font-size: 12px;
+        padding: 9px 12px;
     }
 
-    .services-grid {
-        column-gap: 8%;
+    .hero {
+        min-height: 280px;
     }
 }
 
-@media (max-width: 700px) {
+/* MOBILE */
 
+@media(max-width:700px) {
     .header {
-        height: 75px;
-        padding: 0 12px;
+        min-height: 75px;
+        padding: 10px 12px;
     }
 
     .hamb {
         display: block;
-        order: 3;
     }
 
     .nav {
         display: none;
         position: absolute;
         top: 75px;
-        right: 10px;
-        left: 10px;
-        background: #fff;
+        right: 0;
+        left: 0;
+        background: white;
         box-shadow: 0 10px 25px #14265f20;
         border-radius: 12px;
         padding: 15px;
-        z-index: 30;
         flex-direction: column;
         align-items: stretch;
     }
@@ -481,25 +463,25 @@ a {
     }
 
     .nav a {
-        padding: 8px;
+        padding: 9px;
         font-size: 14px;
     }
 
-    .login {
-        padding: 8px 12px;
-        font-size: 12px;
-    }
-
     .logo {
-        font-size: 22px;
+        font-size: 21px;
     }
 
     .gear {
         font-size: 27px;
     }
 
+    .login {
+        font-size: 11px;
+        padding: 8px 10px;
+    }
+
     .hero {
-        min-height: 220px;
+        min-height: 240px;
         padding: 25px 5%;
     }
 
@@ -516,24 +498,35 @@ a {
     }
 
     .services-section {
-        padding: 18px 4%;
+        padding: 30px 4%;
+    }
+
+    .section-heading {
+        margin-bottom: 23px;
+    }
+
+    .section-heading h2 {
+        font-size: 23px;
+    }
+
+    .section-heading p {
+        font-size: 11px;
     }
 
     .services-grid {
-        column-gap: 10px;
-        row-gap: 12px;
+        gap: 13px;
     }
 
     .service-card {
+        min-height: 105px;
         padding: 10px;
         gap: 8px;
-        min-height: 100px;
     }
 
     .service-icon {
-        width: 35px;
-        height: 35px;
-        min-width: 35px;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
     }
 
     .service-icon svg {
@@ -545,101 +538,64 @@ a {
         font-size: 11px;
     }
 
-    .service-text p {
-        font-size: 9px;
-    }
-
+    .service-text p,
     .service-text a {
         font-size: 9px;
     }
 
     .why-section {
-        min-height: 150px;
+        padding: 25px 4%;
     }
 
-    .why-image {
-        width: 32%;
-        min-width: 32%;
-        min-height: 150px;
+    .why-section h2 {
+        font-size: 20px;
     }
 
-    .why-image img {
-        max-height: 150px;
-    }
-
-    .why-content {
-        width: 68%;
-        padding: 10px 5px;
-    }
-
-    .why-title {
-        font-size: 13px;
-        margin-bottom: 10px;
+    .why-features {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
     }
 
     .why-feature {
-        padding: 0 3px;
-    }
-
-    .why-feature svg {
-        width: 25px;
-        height: 25px;
+        padding: 12px;
+        border: none;
     }
 
     .why-feature p {
-        font-size: 8px;
+        font-size: 11px;
+    }
+
+    .full-image img {
+        width: 100%;
+        height: auto;
     }
 
     .closing-banner {
-        min-height: 160px;
-        padding: 20px 10px;
+        min-height: 155px;
+        padding: 25px 12px;
     }
 
     .closing-content h2 {
         font-size: 23px;
-        white-space: nowrap;
     }
 
     .closing-content p {
-        font-size: 9px;
-        white-space: nowrap;
+        font-size: 10px;
     }
 }
 
-@media (max-width: 400px) {
-
+@media(max-width:400px) {
     .services-grid {
-        column-gap: 7px;
+        grid-template-columns: 1fr;
     }
 
     .service-card {
-        padding: 8px 6px;
-        gap: 6px;
+        min-height: 90px;
+        padding: 13px;
     }
 
-    .service-text h3 {
-        font-size: 10px;
-    }
-
-    .service-text p {
-        font-size: 8px;
-    }
-
-    .why-image {
-        width: 29%;
-        min-width: 29%;
-    }
-
-    .why-content {
-        width: 71%;
-    }
-
-    .closing-content h2 {
-        font-size: 20px;
-    }
-
-    .closing-content p {
-        font-size: 8px;
+    .hero-content {
+        width: 75%;
     }
 }
 </style>
@@ -670,7 +626,7 @@ a {
     </nav>
 
     <a class="login" href="contact.html">
-        ♟ تسجيل الدخول
+        تسجيل الدخول
     </a>
 
 </header>
@@ -726,7 +682,7 @@ a {
             <div class="service-text">
                 <h3>تقنية الأنظمة</h3>
                 <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
-                <a href="#contact">معرفة المزيد ←</a>
+                <a href="contact.html">معرفة المزيد ←</a>
             </div>
         </article>
 
@@ -742,7 +698,7 @@ a {
             <div class="service-text">
                 <h3>الدعم الفني</h3>
                 <p>مساعدة سريعة وفعالة لحل استفساراتك التقنية.</p>
-                <a href="#contact">معرفة المزيد ←</a>
+                <a href="contact.html">معرفة المزيد ←</a>
             </div>
         </article>
 
@@ -757,7 +713,7 @@ a {
             <div class="service-text">
                 <h3>التدريب</h3>
                 <p>برامج تدريبية متخصصة لتسهيل استخدام الأنظمة.</p>
-                <a href="#contact">معرفة المزيد ←</a>
+                <a href="contact.html">معرفة المزيد ←</a>
             </div>
         </article>
 
@@ -772,7 +728,7 @@ a {
             <div class="service-text">
                 <h3>الاستشارات التقنية</h3>
                 <p>استشارات متخصصة لمساعدتك في اختيار الحل التقني الأمثل.</p>
-                <a href="#contact">معرفة المزيد ←</a>
+                <a href="contact.html">معرفة المزيد ←</a>
             </div>
         </article>
 
@@ -782,28 +738,63 @@ a {
 
 <!-- WHY ORGA DU -->
 
-<!-- لماذا ORGA DU - صورة كاملة -->
-<section class="why-orga">
-    <img src="security.png" alt="لماذا ORGA DU؟">
+<section class="why-section">
+
+    <h2>لماذا ORGA DU؟</h2>
+
+    <div class="why-features">
+
+        <div class="why-feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+            </div>
+            <p>حماية وأمان<br>عالي</p>
+        </div>
+
+        <div class="why-feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="m13 2-3 9h7L9 22l2-9H4z"/>
+                </svg>
+            </div>
+            <p>سرعة ومرونة<br>في الأداء</p>
+        </div>
+
+        <div class="why-feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="m12 2 3 7h7l-5.5 4.5 2 7.5-6.5-4-6.5 4 2-7.5L2 9h7z"/>
+                </svg>
+            </div>
+            <p>جودة عالية<br>وتميز</p>
+        </div>
+
+        <div class="why-feature">
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+            <p>أمان عالٍ<br>وموثوقية تامة</p>
+        </div>
+
+    </div>
+
 </section>
 
-<style>
-.why-orga {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    overflow: hidden;
-}
+<!-- FULL IMAGE -->
 
-.why-orga img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-</style>
+<section class="full-image">
+    <img src="security.png" alt="حلول ORGA DU التقنية">
+</section>
 
-<!-- CLOSING BANNER -->
+<!-- CLOSING -->
 
 <section class="closing-banner">
 
