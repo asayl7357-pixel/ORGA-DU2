@@ -1,1 +1,421 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>خدماتنا | ORGA DU</title><link rel="stylesheet" href="style.css"></head><body><header class="header"><a class="logo" href="index.html"><span class="gear">⚙</span><span>Orga<strong>DU</strong></span></a><button class="hamb" aria-label="فتح القائمة">☰</button><nav class="nav"><a href="index.html">الرئيسية</a><a href="about.html">عن orga</a><a class="active" href="services.html">خدماتنا</a><a class="nav-anchor" href="#pricing">الأسعار</a><a href="about.html#blog">المدونة</a><a href="contact.html">تواصل معنا</a></nav><a class="login" href="contact.html">♟ تسجيل الدخول</a></header><main><section class="services-banner"><img src="business-dashboard.png" alt="منصة إدارة الأعمال"><div><span class="eyebrow">خدماتنا</span><h1>حلول متكاملة<br>لدعم نمو أعمالك</h1><p>نقدم مجموعة من الخدمات التقنية المصممة خصيصًا لتلبية احتياجاتك وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.</p><a class="btn solid" href="contact.html">اكتشف خدماتنا</a></div></section><section class="home-services"><div class="section-title"><span>OUR SERVICES</span><h2>خدماتنا</h2><p>مجموعة من الخدمات الاحترافية التي تساعدك على إدارة أعمالك بكفاءة وفعالية.</p></div><div class="cards"><article class="card"><span class="ico">▣</span><h3>تهيئة الأنظمة</h3><p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p><a href="contact.html">معرفة المزيد ←</a></article><article class="card"><span class="ico">☏</span><h3>الدعم الفني</h3><p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p><a href="contact.html">معرفة المزيد ←</a></article><article class="card"><span class="ico">✧</span><h3>الاستشارات التقنية</h3><p>استشارات متخصصة تساعدك في اتخاذ القرار التقني الأمثل.</p><a href="contact.html">معرفة المزيد ←</a></article><article class="card"><span class="ico">♧</span><h3>التدريب</h3><p>برامج تدريبية عملية لتمكين فريقك من استخدام الأنظمة بكفاءة.</p><a href="contact.html">معرفة المزيد ←</a></article></div></section><section class="pricing" id="pricing"><h2>هل تحتاج إلى حل يناسب أعمالك؟</h2><p>تواصل معنا لمناقشة احتياجاتك واختيار الخدمة المناسبة.</p><a class="btn solid" href="contact.html">اطلب استشارة</a></section></main><footer class="footer"><span>© ORGA DU</span><a href="contact.html">تواصل معنا</a></footer><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORGA DU - خدماتنا</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:'Cairo',sans-serif;
+background:#f3f5f9;
+color:#071d50;
+}
+
+.page{width:100%;overflow:hidden}
+
+/* الرئيسية */
+
+.hero{
+min-height:260px;
+background:linear-gradient(110deg,#b9d9ff,#f5f8ff,#c9e2ff);
+display:flex;
+align-items:center;
+position:relative;
+padding:25px 4%;
+overflow:hidden;
+}
+
+.hero-image{
+position:absolute;
+left:0;
+bottom:0;
+width:53%;
+height:100%;
+object-fit:cover;
+object-position:center;
+}
+
+.hero-text{
+width:53%;
+position:relative;
+z-index:2;
+margin-right:auto;
+text-align:right;
+}
+
+.small-title{
+color:#238bb9;
+font-weight:bold;
+font-size:17px;
+}
+
+.hero h1{
+font-size:37px;
+line-height:1.35;
+font-weight:800;
+}
+
+.hero h1 span{color:#1687b9}
+
+.hero-text p{
+font-size:12px;
+margin:8px 0 13px;
+color:#17243b;
+}
+
+.hero-text a{
+display:inline-block;
+background:#071c50;
+color:white;
+padding:7px 22px;
+border-radius:8px;
+text-decoration:none;
+font-size:12px;
+}
+
+/* خدماتنا */
+
+.services{
+padding:18px 9% 20px;
+text-align:center;
+background:#f7f8fa;
+}
+
+.english{
+color:#2985a8;
+letter-spacing:3px;
+font-size:13px;
+direction:ltr;
+}
+
+.services h2{font-size:18px}
+
+.intro{
+font-size:12px;
+color:#333;
+margin:5px 0 15px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px 17%;
+}
+
+.card{
+background:#e3ecff;
+min-height:95px;
+border-radius:10px;
+display:flex;
+align-items:center;
+text-align:right;
+padding:12px;
+gap:13px;
+}
+
+.card-icon{
+width:43px;
+height:43px;
+min-width:43px;
+background:#c5dafa;
+border-radius:8px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+}
+
+.card h3{font-size:13px;margin-bottom:5px}
+
+.card p{
+font-size:10px;
+line-height:1.7;
+color:#222;
+margin-bottom:5px;
+}
+
+.card a{
+color:#2686b0;
+font-size:10px;
+text-decoration:none;
+}
+
+/* لماذا ORGA */
+
+.why{
+min-height:155px;
+position:relative;
+background:#041c4c;
+color:white;
+display:flex;
+align-items:center;
+overflow:hidden;
+}
+
+.why-image{
+position:absolute;
+left:0;
+width:52%;
+height:100%;
+object-fit:cover;
+object-position:center;
+}
+
+.why-content{
+width:57%;
+margin-right:auto;
+position:relative;
+z-index:2;
+padding:15px;
+}
+
+.why h2{
+font-size:16px;
+text-align:right;
+margin-bottom:20px;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+}
+
+.feature{
+text-align:center;
+border-left:1px solid #7184a8;
+padding:0 5px;
+}
+
+.feature:last-child{border:none}
+
+.feature span{
+display:block;
+color:#8bcaff;
+font-size:27px;
+}
+
+.feature p{
+font-size:9px;
+line-height:1.6;
+}
+
+/* البنر الأخير */
+
+.closing{
+min-height:140px;
+background:linear-gradient(110deg,#d3e8ff,#f4f8ff,#b9dcff);
+position:relative;
+display:flex;
+align-items:center;
+overflow:hidden;
+}
+
+.closing-image{
+position:absolute;
+left:0;
+width:45%;
+height:100%;
+object-fit:cover;
+object-position:center;
+}
+
+.closing-text{
+position:relative;
+z-index:2;
+width:65%;
+text-align:center;
+padding:15px;
+}
+
+.closing h2{
+font-size:27px;
+font-weight:800;
+}
+
+.closing h2 span{color:#1688ba}
+
+.closing p{
+font-size:12px;
+margin-top:5px;
+}
+
+/* الجوال */
+
+@media(max-width:600px){
+
+.hero{min-height:220px;padding:15px}
+
+.hero-image{width:48%}
+
+.hero-text{width:58%}
+
+.hero h1{font-size:25px}
+
+.hero-text p{font-size:9px}
+
+.services{padding:15px 5%}
+
+.cards{gap:12px}
+
+.card{padding:8px;gap:7px;min-height:105px}
+
+.card-icon{
+width:32px;
+min-width:32px;
+height:32px;
+font-size:17px;
+}
+
+.card h3{font-size:10px}
+
+.card p,.card a{font-size:8px}
+
+.why{min-height:145px}
+
+.why-content{width:65%;padding:8px}
+
+.why-image{width:45%}
+
+.feature p{font-size:7px}
+
+.feature span{font-size:20px}
+
+.closing{min-height:120px}
+
+.closing h2{font-size:19px}
+
+.closing p{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<!-- القسم الرئيسي -->
+<section class="hero">
+
+<img src="business-dashboard.png" class="hero-image" alt="لوحة تحكم">
+
+<div class="hero-text">
+<div class="small-title">خدماتنا</div>
+
+<h1>
+حلول متكاملة<br>
+لدعم نمو <span>أعمالك</span>
+</h1>
+
+<p>
+نقدم مجموعة من الخدمات التقنية المصممة خصيصاً لتلبية احتياجاتك،
+وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.
+</p>
+
+<a href="#services">اكتشف خدماتنا</a>
+</div>
+</section>
+
+<!-- خدماتنا -->
+<section class="services" id="services">
+
+<div class="english">— OUR SERVICES —</div>
+<h2>خدماتنا</h2>
+
+<p class="intro">
+مجموعة من الخدمات الاحترافية التي تساعدك على إدارة أعمالك بكفاءة وفعالية.
+</p>
+
+<div class="cards">
+
+<div class="card">
+<div class="card-icon">▣</div>
+<div>
+<h3>تقنية الأنظمة</h3>
+<p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
+<a href="#">معرفة المزيد ←</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">☏</div>
+<div>
+<h3>الدعم الفني</h3>
+<p>مساعدة سريعة وفعالة لحل استفساراتك التقنية.</p>
+<a href="#">معرفة المزيد ←</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">♙</div>
+<div>
+<h3>التدريب</h3>
+<p>برامج تدريبية متخصصة لتمكين فريق عملك من استخدام الأنظمة.</p>
+<a href="#">معرفة المزيد ←</a>
+</div>
+</div>
+
+<div class="card">
+<div class="card-icon">•••</div>
+<div>
+<h3>الاستشارات التقنية</h3>
+<p>استشارات متخصصة لمساعدتك في اتخاذ القرار التقني الأمثل.</p>
+<a href="#">معرفة المزيد ←</a>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- لماذا ORGA DU -->
+<section class="why">
+
+<img src="security.png" class="why-image" alt="الأمان والحماية">
+
+<div class="why-content">
+<h2>لماذا ORGA DU؟</h2>
+
+<div class="features">
+
+<div class="feature">
+<span>♧</span>
+<p>أمان عالٍ<br>وموثوقية تامة</p>
+</div>
+
+<div class="feature">
+<span>ϟ</span>
+<p>دعم سريع<br>ومستمر</p>
+</div>
+
+<div class="feature">
+<span>☆</span>
+<p>جودة وكفاءة<br>في حلول الأعمال</p>
+</div>
+
+<div class="feature">
+<span>♢</span>
+<p>شريك تقني<br>لنجاحك</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- البنر الأخير -->
+<section class="closing">
+
+<img src="blue-wave.png" class="closing-image" alt="حلول رقمية">
+
+<div class="closing-text">
+<h2>حلول تقنية <span>تصنع الفرق</span></h2>
+<p>نبتكر حلولاً رقمية تساعد أعمالك على التطور والنمو.</p>
+</div>
+
+</section>
+
+</div>
+</body>
+</html>
