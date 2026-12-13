@@ -24,25 +24,75 @@ a {
     color: inherit;
 }
 
-<header class="header">
-    <a class="logo" href="index.html">
-        <span class="gear">⚙</span>
-        <span>Orga<strong>DU</strong></span>
-    </a>
+/* HEADER - نفس شريط صفحات الموقع */
 
-    <button class="hamb" aria-label="فتح القائمة">☰</button>
+.header {
+    height: 85px;
+    width: 100%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    position: relative;
+    z-index: 100;
+}
 
-    <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="about.html">عن orga</a>
-        <a href="services.html">خدماتنا</a>
-        <a href="services.html#pricing">الأسعار</a>
-        <a href="about.html#blog">المدونة</a>
-        <a class="active" href="contact.html">تواصل معنا</a>
-    </nav>
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 27px;
+    font-weight: bold;
+    color: #14265f;
+    white-space: nowrap;
+}
 
-    <a class="login" href="contact.html">♟ تسجيل الدخول</a>
-</header>
+.logo strong {
+    color: #078bd0;
+}
+
+.gear {
+    font-size: 27px;
+}
+
+.hamb {
+    display: none;
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #14265f;
+    cursor: pointer;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.nav a {
+    font-size: 14px;
+    font-weight: 600;
+    color: #263653;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: #078bd0;
+}
+
+.login {
+    background: #14265f;
+    color: white;
+    padding: 11px 19px;
+    border-radius: 25px;
+    font-size: 13px;
+    white-space: nowrap;
+}
 
 /* MAIN */
 
