@@ -2,370 +2,125 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ORGA DU | شريكك المثالي</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORGA DU | من نحن</title>
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: #f5f7fb;
-    color: #142d59;
-    line-height: 1.8;
-}
-
-.container {
-    max-width: 1150px;
-    margin: auto;
-    background: white;
-}
-
-/* الواجهة الرئيسية */
-.hero {
-    min-height: 330px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 35px;
-    background: linear-gradient(110deg, #e3efff, #f5f8ff);
-    gap: 25px;
-}
-
-.hero-content, .hero-image {
-    flex: 1;
-}
-
-.hero h1 {
-    font-size: 35px;
-    color: #132b57;
-    line-height: 1.5;
-    margin-bottom: 12px;
-}
-
-.hero p {
-    color: #333;
-    font-size: 15px;
-}
-
-.hero-image img {
-    width: 100%;
-    max-width: 390px;
-    display: block;
-    margin: auto;
-    object-fit: contain;
-}
-
-/* الأقسام */
-.section {
-    padding: 30px;
-}
-
-.section-title {
-    color: #173563;
-    font-size: 23px;
-    margin-bottom: 10px;
-    border-right: 4px solid #8cb8f5;
-    padding-right: 12px;
-}
-
-.section-desc {
-    color: #444;
-    font-size: 15px;
-}
-
-/* من نحن */
-.about-info {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-    margin-top: 25px;
-}
-
-.info-card {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    background: #f3f6fc;
-    padding: 18px;
-    border-radius: 15px;
-}
-
-.info-icon {
-    min-width: 55px;
-    height: 55px;
-    background: #e0eaff;
-    border-radius: 50%;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 25px;
-}
-
-.info-card h3 {
-    font-size: 17px;
-    color: #183768;
-}
-
-.info-card p {
-    color: #444;
-    font-size: 13px;
-}
-
-/* القيم والمبادئ */
-.values {
-    text-align: center;
-    background: #fafbfe;
-}
-
-.values h2 {
-    margin-bottom: 25px;
-    font-size: 23px;
-}
-
-.values-grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 15px;
-}
-
-.value-card {
-    background: #e7efff;
-    padding: 15px 8px;
-    border-radius: 12px;
-    transition: .3s;
-}
-
-.value-card:hover {
-    transform: translateY(-5px);
-    background: #d5e5ff;
-}
-
-.value-card span {
-    display: block;
-    font-size: 25px;
-}
-
-.value-card h3 {
-    font-size: 14px;
-    margin-top: 5px;
-}
-
-/* رحلتنا */
-.journey {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-}
-
-.journey-content, .journey-image {
-    flex: 1;
-}
-
-.journey-image img {
-    width: 100%;
-    border-radius: 15px;
-}
-
-/* الأزرار */
-.btn {
-    display: inline-block;
-    background: #152e60;
-    color: white;
-    text-decoration: none;
-    padding: 9px 20px;
-    border-radius: 9px;
-    font-size: 13px;
-    margin-top: 15px;
-    transition: .3s;
-}
-
-.btn:hover {
-    background: #3978c9;
-}
-
-/* الفريق والإنجازات */
-.bottom-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
-}
-
-.bottom-card {
-    display: flex;
-    align-items: center;
-    gap: 15px;
-    padding: 15px;
-    background: #f8faff;
-    border-radius: 15px;
-}
-
-.bottom-icon {
-    min-width: 65px;
-    height: 65px;
-    background: #e3edff;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-}
-
-.bottom-card h3 {
-    font-size: 19px;
-}
-
-.bottom-card p {
-    font-size: 13px;
-    color: #444;
-}
-
-/* نهاية الصفحة */
-footer {
-    text-align: center;
-    padding: 22px;
-    background: #142d59;
-    color: white;
-    font-size: 13px;
-}
-
-/* توافق الجوال */
-@media (max-width: 700px) {
-    .hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 25px 18px;
-    }
-
-    .hero h1 {
-        font-size: 26px;
-    }
-
-    .about-info,
-    .bottom-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .values-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .journey {
-        flex-direction: column;
-    }
-
-    .section {
-        padding: 22px 16px;
-    }
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#f5f7fa;color:#10234d}
+header{background:#fff;border:1px solid #b6d5e9;border-radius:10px;margin:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-size:23px;font-weight:800;color:#075486;white-space:nowrap;direction:ltr}
+.logo b{color:#09204d}
+nav{display:flex;gap:20px}
+nav a{font-size:12px;color:#222;text-decoration:none;white-space:nowrap}
+nav a.active{color:#1685b8}
+.login{background:#091e50;color:white;border-radius:20px;padding:5px 13px;text-decoration:none;font-size:11px;white-space:nowrap}
+.hero{min-height:230px;background:linear-gradient(90deg,#f5f9ffdd,#eaf3ffcc),url('cloud-solutions.png') center/cover;display:flex;align-items:center;padding:30px 5%}
+.hero-text{width:52%;margin-right:auto}
+.hero h1{font-size:34px;line-height:1.5}
+.hero p{font-size:12px;line-height:2;margin-top:10px}
+section{padding:25px 6%}
+h2{font-size:20px;color:#092452;margin-bottom:12px}
+.about-intro{text-align:right}
+.about-intro p{font-size:13px;line-height:2;color:#333}
+.vision{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:20px}
+.info{display:flex;align-items:center;gap:15px}
+.icon{width:55px;height:55px;min-width:55px;border-radius:50%;background:#e2edff;color:#087bb6;display:grid;place-items:center;font-size:25px}
+.info h3{font-size:15px;color:#163b6d}
+.info p{font-size:11px;line-height:1.9;color:#333}
+.values{text-align:center;background:#fff}
+.values-list{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:25px}
+.value{background:#e4edff;border-radius:10px;padding:18px 5px;color:#0b3470}
+.value b{display:block;color:#087db5;font-size:25px}
+.value p{font-size:12px}
+.journey{display:flex;align-items:center;gap:25px;background:#f0f5ff}
+.journey img{width:48%;height:130px;object-fit:cover}
+.journey p,.bottom-info p{font-size:12px;line-height:2;color:#333}
+.more{display:inline-block;background:#092052;color:white;padding:8px 20px;border-radius:8px;text-decoration:none;font-size:11px;margin-top:12px}
+.bottom-info{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+footer{text-align:center;padding:20px;background:#e9f3ff;font-size:11px}
+@media(max-width:650px){
+header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-around;gap:4px}nav a{font-size:9px}
+.hero{min-height:200px}.hero-text{width:65%}.hero h1{font-size:24px}
+.vision,.bottom-info{grid-template-columns:1fr}
+.values-list{grid-template-columns:repeat(3,1fr)}
+.journey{flex-direction:column}.journey img{width:100%}
 }
 </style>
 </head>
-
 <body>
-<div class="container">
+<header>
+<a class="logo" href="index.html">◉ <b>Orga</b> DU</a>
+<nav>
+<a href="index.html">الرئيسية</a>
+<a class="active" href="about.html">عن ORGA</a>
+<a href="services.html">خدماتنا</a>
+<a href="#prices">الأسعار</a>
+<a href="#blog">المدونة</a>
+<a href="contact.html">تواصل معنا</a>
+</nav>
+<a class="login" href="#">♟ تسجيل الدخول</a>
+</header>
 
 <section class="hero">
-    <div class="hero-content">
-        <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
-        <p>
-            نقدم حلولًا تقنية وبرمجية متكاملة تساعد الشركات
-            والمؤسسات على تطوير أعمالها وتحقيق أهدافها.
-        </p>
-    </div>
-
-    <div class="hero-image">
-        <img src=""C:\Users\w10\Downloads\ORGA_Website_Figma_Match\digital-solutions.png"" alt="حلول ORGA الرقمية">
-    </div>
-</section>
-
-<section class="section about">
-    <h2 class="section-title">من نحن</h2>
-    <p class="section-desc">
-        شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات
-        وتطوير الحلول البرمجية، نسعى إلى تقديم خدمات تقنية مبتكرة
-        تساعد الشركات والمؤسسات على تحسين أدائها ورفع كفاءتها.
-    </p>
-
-    <div class="about-info">
-        <div class="info-card">
-            <div class="info-icon">👁️</div>
-            <div>
-                <h3>رؤيتنا</h3>
-                <p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
-            </div>
-        </div>
-
-        <div class="info-card">
-            <div class="info-icon">🚀</div>
-            <div>
-                <h3>رسالتنا</h3>
-                <p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section values">
-    <h2>— قيمنا ومبادئنا —</h2>
-    <div class="values-grid">
-        <div class="value-card"><span>🛡️</span><h3>الأمان</h3></div>
-        <div class="value-card"><span>💡</span><h3>الابتكار</h3></div>
-        <div class="value-card"><span>📈</span><h3>النمو</h3></div>
-        <div class="value-card"><span>🤝</span><h3>الشراكة</h3></div>
-        <div class="value-card"><span>⭐</span><h3>التميز</h3></div>
-    </div>
-</section>
-
-<section class="section journey">
-    <div class="journey-content">
-        <h2 class="section-title">رحلتنا</h2>
-        <p class="section-desc">
-            نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا
-            ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.
-        </p>
-        <a href="#achievements" class="btn">اكتشف المزيد ←</a>
-    </div>
-
-    <div class="journey-image">
-        <img src="growth-roadmap.png" alt="رحلة التطور والنجاح">
-    </div>
-</section>
-
-<section class="section bottom-grid">
-    <div class="bottom-card">
-        <div class="bottom-icon">👥</div>
-        <div>
-            <h3>فريقنا</h3>
-            <p>
-                يضم فريق ORGA مجموعة من الكفاءات والخبرات
-                المتخصصة في المجالات التقنية والبرمجية،
-                يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.
-            </p>
-            <a href="#contact" class="btn">تعرف على فريقنا ←</a>
-        </div>
-    </div>
-
-    <div class="bottom-card" id="achievements">
-        <div class="bottom-icon">🏆</div>
-        <div>
-            <h3>إنجازاتنا</h3>
-            <p>
-                نفخر بما نقدمه من حلول تقنية تساهم في نجاح
-                عملائنا وتعزز من مكانتنا في عالم التقنية.
-            </p>
-            <a href="#contact" class="btn">شاهد إنجازاتنا ←</a>
-        </div>
-    </div>
-</section>
-
-<footer id="contact">
-    © 2026 ORGA DU - جميع الحقوق محفوظة
-</footer>
-
+<div class="hero-text">
+<h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
+<p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
 </div>
+</section>
+
+<section class="about-intro">
+<h2>من نحن</h2>
+<p>شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
+<div class="vision">
+<div class="info">
+<div class="icon">◉</div>
+<div><h3>رؤيتنا</h3><p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p></div>
+</div>
+<div class="info">
+<div class="icon">🚀</div>
+<div><h3>رسالتنا</h3><p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p></div>
+</div>
+</div>
+</section>
+
+<section class="values">
+<h2>قيمنا ومبادئنا</h2>
+<div class="values-list">
+<div class="value"><b>★</b><p>التميز</p></div>
+<div class="value"><b>◆</b><p>الشراكة</p></div>
+<div class="value"><b>▥</b><p>النمو</p></div>
+<div class="value"><b>♧</b><p>الابتكار</p></div>
+<div class="value"><b>✓</b><p>الأمان</p></div>
+</div>
+</section>
+
+<section class="journey">
+<img src="growth-roadmap.png" alt="رحلتنا">
+<div>
+<h2>رحلتنا</h2>
+<p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
+<a class="more" href="services.html">اكتشف المزيد ←</a>
+</div>
+</section>
+
+<section class="bottom-info">
+<div>
+<div class="info">
+<div class="icon">♟</div>
+<div><h2>فريقنا</h2><p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p></div>
+</div>
+<a class="more" href="contact.html">تعرف على فريقنا ←</a>
+</div>
+<div>
+<div class="info">
+<div class="icon">🏆</div>
+<div><h2>إنجازاتنا</h2><p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p></div>
+</div>
+<a class="more" href="services.html">شاهد إنجازاتنا ←</a>
+</div>
+</section>
+
+<footer>ORGA DU | حلول تقنية تصنع الفرق</footer>
 </body>
 </html>
