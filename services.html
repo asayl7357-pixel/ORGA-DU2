@@ -163,7 +163,6 @@ a {
     padding: 9px 23px;
     border-radius: 8px;
     font-size: 13px;
-    transition: .3s;
 }
 
 .hero-btn:hover {
@@ -206,7 +205,6 @@ a {
 .services-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: repeat(2, auto);
     column-gap: 17%;
     row-gap: 17px;
     direction: rtl;
@@ -277,45 +275,52 @@ a {
 /* WHY ORGA DU */
 
 .why-section {
-    min-height: 165px;
     width: 100%;
+    min-height: 165px;
     background: #142e79;
     display: flex;
-    align-items: center;
-    position: relative;
+    flex-direction: row;
+    align-items: stretch;
     overflow: hidden;
-    color: white;
-    direction: rtl;
+    direction: ltr;
 }
 
-/* الصورة تظهر كاملة بدون قص */
-
 .why-image {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 31%;
+    width: 35%;
+    min-width: 35%;
+    min-height: 165px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #142e79;
+}
+
+.why-image img {
+    display: block;
+    width: 100%;
     height: 100%;
-    background-color: #142e79;
-    background-image: url("security.png");
-    background-position: center;
-    background-size: contain;
-    background-repeat: no-repeat;
+    max-height: 165px;
+    object-fit: contain;
+    object-position: center;
 }
 
 .why-content {
-    width: 72%;
-    margin-right: auto;
-    padding: 15px 3% 15px 1%;
-    position: relative;
-    z-index: 2;
+    width: 65%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 15px;
+    direction: rtl;
+    background: #142e79;
 }
 
 .why-title {
     font-size: 17px;
     font-weight: 800;
     text-align: center;
-    margin-bottom: 16px;
+    margin-bottom: 15px;
     color: white;
 }
 
@@ -323,6 +328,7 @@ a {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
+    width: 100%;
 }
 
 .why-feature {
@@ -350,28 +356,35 @@ a {
     line-height: 1.8;
 }
 
-/* CLOSING BANNER */
+/* CLOSING BANNER - CENTERED */
 
 .closing-banner {
-    min-height: 155px;
+    width: 100%;
+    min-height: 190px;
     background:
-        linear-gradient(90deg, rgba(226,241,255,.15), rgba(238,246,255,.7)),
+        linear-gradient(rgba(235,245,255,.25), rgba(235,245,255,.25)),
         url("blue-wave.png") center/cover no-repeat;
     display: flex;
     align-items: center;
-    justify-content: flex-start;
-    padding: 25px 8%;
+    justify-content: center;
+    padding: 25px;
     direction: rtl;
+    text-align: center;
 }
 
 .closing-content {
-    width: 55%;
-    text-align: right;
+    width: 100%;
+    max-width: 750px;
+    text-align: center;
+    margin: auto;
 }
 
 .closing-content h2 {
-    font-size: 28px;
+    font-size: 32px;
+    line-height: 1.7;
     color: #14265f;
+    font-weight: 800;
+    text-align: center;
 }
 
 .closing-content h2 span {
@@ -379,10 +392,11 @@ a {
 }
 
 .closing-content p {
-    font-size: 12px;
+    font-size: 13px;
     color: #65758b;
-    margin-top: 7px;
+    margin-top: 8px;
     line-height: 2;
+    text-align: center;
 }
 
 /* FOOTER */
@@ -489,7 +503,6 @@ a {
     .hero {
         min-height: 220px;
         padding: 25px 5%;
-        background-position: center;
     }
 
     .hero-content {
@@ -547,16 +560,23 @@ a {
     }
 
     .why-image {
-        width: 35%;
+        width: 32%;
+        min-width: 32%;
+        min-height: 150px;
+    }
+
+    .why-image img {
+        max-height: 150px;
     }
 
     .why-content {
-        width: 70%;
-        padding: 12px 2%;
+        width: 68%;
+        padding: 10px 5px;
     }
 
     .why-title {
-        font-size: 14px;
+        font-size: 13px;
+        margin-bottom: 10px;
     }
 
     .why-feature {
@@ -572,21 +592,26 @@ a {
         font-size: 8px;
     }
 
+    /* العنوان في وسط الصورة على الجوال */
+
     .closing-banner {
-        min-height: 125px;
-        padding: 20px 5%;
+        min-height: 160px;
+        padding: 20px;
     }
 
     .closing-content {
-        width: 65%;
+        width: 100%;
+        text-align: center;
     }
 
     .closing-content h2 {
-        font-size: 21px;
+        font-size: 23px;
+        line-height: 1.7;
     }
 
     .closing-content p {
         font-size: 10px;
+        text-align: center;
     }
 }
 
@@ -611,10 +636,11 @@ a {
 
     .why-image {
         width: 29%;
+        min-width: 29%;
     }
 
     .why-content {
-        width: 75%;
+        width: 71%;
     }
 }
 </style>
@@ -681,21 +707,16 @@ a {
 <section class="services-section" id="services">
 
     <div class="section-heading">
-
         <span class="english">— OUR SERVICES —</span>
-
         <h2>خدماتنا</h2>
-
         <p>
             مجموعة من الخدمات التقنية التي تساعدك على إدارة أعمالك بكفاءة وفعالية
         </p>
-
     </div>
 
     <div class="services-grid">
 
         <article class="service-card">
-
             <div class="service-icon">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="3" width="18" height="18" rx="2"/>
@@ -703,17 +724,14 @@ a {
                     <path d="M12 6h5"/>
                 </svg>
             </div>
-
             <div class="service-text">
                 <h3>تقنية الأنظمة</h3>
                 <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
                 <a href="#contact">معرفة المزيد ←</a>
             </div>
-
         </article>
 
         <article class="service-card">
-
             <div class="service-icon">
                 <svg viewBox="0 0 24 24">
                     <path d="M3 12a9 9 0 0 1 18 0"/>
@@ -722,17 +740,14 @@ a {
                     <path d="M17 19c-1 2-3 2-5 2"/>
                 </svg>
             </div>
-
             <div class="service-text">
                 <h3>الدعم الفني</h3>
                 <p>مساعدة سريعة وفعالة لحل استفساراتك التقنية.</p>
                 <a href="#contact">معرفة المزيد ←</a>
             </div>
-
         </article>
 
         <article class="service-card">
-
             <div class="service-icon">
                 <svg viewBox="0 0 24 24">
                     <rect x="3" y="4" width="18" height="14" rx="2"/>
@@ -740,17 +755,14 @@ a {
                     <path d="m10 9 5 2-5 2z"/>
                 </svg>
             </div>
-
             <div class="service-text">
                 <h3>التدريب</h3>
                 <p>برامج تدريبية متخصصة لتسهيل استخدام الأنظمة.</p>
                 <a href="#contact">معرفة المزيد ←</a>
             </div>
-
         </article>
 
         <article class="service-card">
-
             <div class="service-icon">
                 <svg viewBox="0 0 24 24">
                     <circle cx="12" cy="12" r="9"/>
@@ -758,13 +770,11 @@ a {
                     <path d="M12 17h.01"/>
                 </svg>
             </div>
-
             <div class="service-text">
                 <h3>الاستشارات التقنية</h3>
                 <p>استشارات متخصصة لمساعدتك في اختيار الحل التقني الأمثل.</p>
                 <a href="#contact">معرفة المزيد ←</a>
             </div>
-
         </article>
 
     </div>
@@ -775,7 +785,10 @@ a {
 
 <section class="why-section">
 
-    <div class="why-image"></div>
+    <div class="why-image">
+        <img src="security.png"
+             alt="حلول الحماية والأمان التقني">
+    </div>
 
     <div class="why-content">
 
@@ -823,12 +836,13 @@ a {
 
 <!-- CLOSING BANNER -->
 
-<section class="closing-banner" id="contact">
+<section class="closing-banner">
 
     <div class="closing-content">
 
         <h2>
-            حلول تقنية <span>تصنع الفرق</span>
+            حلول تقنية<br>
+            <span>تصنع الفرق</span>
         </h2>
 
         <p>
@@ -842,29 +856,22 @@ a {
 <!-- FOOTER -->
 
 <footer class="footer">
-
     <p>
         ORGA<strong>DU</strong>
         | جميع الحقوق محفوظة
     </p>
-
 </footer>
 
 <!-- MENU SCRIPT -->
 
 <script>
-
 const menuButton = document.querySelector(".hamb");
 const navigation = document.querySelector(".nav");
 
 menuButton.addEventListener("click", function () {
-
     const isOpen = navigation.classList.toggle("open");
-
     menuButton.setAttribute("aria-expanded", isOpen);
-
 });
-
 </script>
 
 </body>
