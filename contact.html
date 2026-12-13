@@ -24,21 +24,20 @@ a {
     color: inherit;
 }
 
-/* HEADER - UPDATED */
+/* HEADER - نفس الصفحات الأخرى */
 
 .header {
     width: 100%;
-    min-height: 70px;
+    min-height: 80px;
     background: #fff;
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    display: flex;
+    flex-direction: row;
     direction: rtl;
     align-items: center;
-    padding: 0 3%;
-    box-shadow: 0 2px 12px rgba(0,0,0,.07);
-    border: 1px solid #e5eaf0;
-    border-radius: 8px;
-    gap: 25px;
+    justify-content: space-between;
+    padding: 0 5%;
+    border-bottom: 1px solid #e8edf5;
+    box-shadow: 0 2px 10px rgba(20,45,90,.05);
 }
 
 .logo {
@@ -47,54 +46,40 @@ a {
     color: #142c61;
     white-space: nowrap;
     direction: ltr;
-    display: flex;
-    align-items: center;
 }
 
-.logo strong {
-    color: #4d91e8;
+.logo strong,
+.logo .gear {
+    color: #438bd8;
 }
 
 .nav {
     display: flex;
     flex-direction: row;
     direction: rtl;
-    gap: 27px;
     align-items: center;
     justify-content: center;
-    white-space: nowrap;
+    gap: 25px;
 }
 
 .nav a {
     font-size: 14px;
     color: #263c67;
-    transition: .3s;
+    white-space: nowrap;
 }
 
-.nav a:hover {
-    color: #438bd8;
-}
-
+.nav a:hover,
 .nav .active {
-    color: #438bd8;
+    color: #3986d3;
 }
 
 .login {
-    background: #172f68;
+    background: #172e68;
     color: white;
-    padding: 10px 17px;
-    border-radius: 25px;
+    padding: 11px 18px;
+    border-radius: 8px;
     font-size: 13px;
     white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: .3s;
-}
-
-.login:hover {
-    background: #438bd8;
 }
 
 /* MAIN */
