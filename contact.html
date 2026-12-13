@@ -12,9 +12,17 @@
     box-sizing: border-box;
 }
 
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #14265f;
+    --blue: #078bd0;
+    --bg: #f5f7fa;
+}
+
 body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: #f5f7fa;
+    font-family: Cairo, Tahoma, Arial, sans-serif;
+    background: var(--bg);
     color: #172b55;
     direction: rtl;
 }
@@ -24,80 +32,80 @@ a {
     color: inherit;
 }
 
-/* HEADER */
+/* HEADER - نفس تصميم الصفحات الأولى */
 
 .header {
-    width: 100%;
-    height: 70px;
-    background: white;
+    height: 112px;
+    margin: 0 20px;
+    border: 1px solid #53b8ec;
+    border-radius: 0 0 15px 15px;
+    background: #f8f9fb;
     display: flex;
-    flex-direction: row;
-    direction: rtl;
     align-items: center;
     justify-content: space-between;
-    padding: 0 5%;
-    box-shadow: 0 2px 12px rgba(0,0,0,.05);
-    border-bottom: 1px solid #e5eaf0;
+    padding: 0 22px;
+    gap: 20px;
+    position: relative;
+    z-index: 30;
 }
 
 .logo {
-    order: 1;
+    direction: ltr;
     display: flex;
     align-items: center;
     gap: 7px;
-    font-size: 27px;
-    font-weight: bold;
-    color: #142c61;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--navy);
     white-space: nowrap;
-    direction: ltr;
 }
 
 .logo strong {
-    color: #4d91e8;
+    color: var(--blue);
 }
 
 .gear {
-    font-size: 27px;
-    color: #347ed1;
+    font-size: 42px;
+    color: var(--blue);
 }
 
 .nav {
-    order: 2;
     display: flex;
-    flex-direction: row;
-    direction: rtl;
-    gap: 27px;
     align-items: center;
-    justify-content: flex-start;
-}
-
-.nav a {
-    font-size: 14px;
-    color: #263c67;
+    gap: clamp(12px, 2.4vw, 42px);
     white-space: nowrap;
 }
 
+.nav a {
+    font-size: 18px;
+    color: #171717;
+    padding: 15px 0;
+}
+
 .nav a:hover,
-.nav .active {
-    color: #347ed1;
+.nav a.active {
+    color: var(--blue);
+}
+
+.nav a.active {
+    border-bottom: 3px solid var(--navy);
 }
 
 .login {
-    order: 3;
-    background: #172f68;
-    color: white;
-    padding: 10px 18px;
-    border-radius: 20px;
-    font-size: 13px;
+    background: var(--navy);
+    color: #fff;
+    border-radius: 40px;
+    padding: 10px 20px;
+    font-size: 18px;
     white-space: nowrap;
 }
 
 .hamb {
     display: none;
-    border: none;
+    border: 0;
     background: transparent;
-    color: #172f68;
-    font-size: 27px;
+    font-size: 26px;
+    color: var(--navy);
     cursor: pointer;
 }
 
@@ -120,7 +128,7 @@ a {
     url("riyadh-growth.png") center/cover no-repeat;
     display: flex;
     flex-direction: row;
-    direction: ltr;
+    direction: rtl;
     align-items: center;
     justify-content: flex-start;
     padding: 45px 8%;
@@ -213,7 +221,7 @@ a {
 .info-card p[dir="ltr"],
 .info-card p[dir="ltr"] a {
     direction: ltr;
-    text-align: left;
+    text-align: right;
     unicode-bidi: embed;
 }
 
@@ -380,45 +388,80 @@ a {
 
 /* RESPONSIVE */
 
-@media (max-width: 950px) {
+@media (max-width: 1000px) {
     .header {
-        position: relative;
-        height: 70px;
-        padding: 0 20px;
-        flex-wrap: nowrap;
+        height: 86px;
+        margin: 0 10px;
+    }
+
+    .nav {
+        gap: 12px;
+    }
+
+    .nav a {
+        font-size: 14px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .gear {
+        font-size: 32px;
+    }
+
+    .login {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 700px) {
+    .header {
+        height: 75px;
+        padding: 0 12px;
     }
 
     .hamb {
         display: block;
-        order: 2;
+        order: 3;
     }
 
     .nav {
         display: none;
         position: absolute;
-        top: 70px;
-        right: 0;
-        width: 100%;
-        background: white;
-        padding: 20px;
+        top: 75px;
+        right: 10px;
+        left: 10px;
+        background: #fff;
+        box-shadow: 0 10px 25px #14265f20;
+        border-radius: 12px;
+        padding: 15px;
+        z-index: 30;
         flex-direction: column;
-        align-items: flex-start;
-        gap: 18px;
-        box-shadow: 0 5px 12px rgba(0,0,0,.08);
-        z-index: 10;
+        align-items: stretch;
     }
 
     .nav.open {
         display: flex;
     }
 
-    .login {
-        order: 3;
-        padding: 9px 13px;
+    .nav a {
+        padding: 8px;
     }
-}
 
-@media (max-width: 800px) {
+    .login {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    .gear {
+        font-size: 27px;
+    }
+
     .contact-info {
         grid-template-columns: 1fr;
     }
@@ -460,15 +503,6 @@ a {
 
     .message-form {
         padding: 22px;
-    }
-
-    .logo {
-        font-size: 23px;
-    }
-
-    .login {
-        font-size: 11px;
-        padding: 8px 10px;
     }
 }
 </style>
@@ -578,7 +612,9 @@ a {
     <section class="message-layout">
 
         <div class="message-form">
+
             <span class="eyebrow">نحن نهتم بكم</span>
+
             <h2>أرسل لنا رسالة</h2>
 
             <p>
@@ -586,6 +622,7 @@ a {
             </p>
 
             <form id="contactForm">
+
                 <div class="form-grid">
 
                     <input type="text" name="name"
@@ -608,7 +645,9 @@ a {
                 <button type="submit" class="submit-btn">
                     إرسال رسالة ✈
                 </button>
+
             </form>
+
         </div>
 
         <div class="message-image"
@@ -621,6 +660,7 @@ a {
 </main>
 
 <footer class="footer">
+
     <div class="footer-content">
 
         <div class="footer-logo">
@@ -643,6 +683,7 @@ a {
             </p>
 
             <div class="footer-links">
+
                 <a href="mailto:info@orga-du.com"
                    aria-label="البريد الإلكتروني">✉</a>
 
@@ -658,10 +699,12 @@ a {
 
                 <a href="tel:+966555897291"
                    aria-label="اتصال">☎</a>
+
             </div>
         </div>
 
     </div>
+
 </footer>
 
 <script>
@@ -678,6 +721,7 @@ menuButton.addEventListener("click", function () {
 /* إرسال الرسالة عن طريق تطبيق البريد */
 
 document.getElementById("contactForm").addEventListener("submit", function(e) {
+
     e.preventDefault();
 
     const form = this;
@@ -700,6 +744,7 @@ document.getElementById("contactForm").addEventListener("submit", function(e) {
         "&body=" + encodeURIComponent(body);
 
     window.location.href = mailto;
+
 });
 </script>
 
