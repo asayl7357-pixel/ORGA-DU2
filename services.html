@@ -5,653 +5,432 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خدماتنا | ORGA DU</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-:root {
-    --navy: #14265f;
-    --blue: #078bd0;
-    --bg: #f6f8fb;
-}
-
 body {
-    font-family: 'Cairo', Tahoma, sans-serif;
-    background: var(--bg);
-    color: var(--navy);
+    font-family: 'Cairo', sans-serif;
+    background: #f5f7fb;
+    color: #14265f;
 }
 
-a {
-    text-decoration: none;
-    color: inherit;
-}
-
-/* HEADER */
-
+/* الشريط العلوي */
 .header {
-    min-height: 105px;
-    margin: 0 20px;
-    padding: 12px 25px;
+    width: 100%;
+    min-height: 62px;
+    padding: 7px 22px;
     background: #fff;
-    border: 1px solid #53b8ec;
-    border-radius: 0 0 15px 15px;
+    border: 1px solid #c8d9e8;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
+    direction: rtl;
     position: relative;
-    z-index: 10;
+    z-index: 1000;
 }
 
-.logo {
+.header .logo {
     display: flex;
     align-items: center;
-    gap: 8px;
-    direction: ltr;
-    font-size: 30px;
+    gap: 3px;
+    color: #14265f;
+    text-decoration: none;
+    font-size: 25px;
     font-weight: 800;
-    color: var(--navy);
     white-space: nowrap;
 }
 
-.logo strong {
-    color: var(--blue);
+.header .logo .gear {
+    color: #078bd0;
+    font-size: 24px;
 }
 
-.gear {
-    font-size: 39px;
-    color: var(--blue);
+.header .logo strong {
+    color: #078bd0;
 }
 
-.nav {
+.header .nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: clamp(12px, 2.3vw, 35px);
+    gap: 24px;
 }
 
-.nav a {
-    font-size: 16px;
-    color: #333;
-    padding: 14px 0;
+.header .nav a {
+    font-size: 14px;
+    color: #222;
+    text-decoration: none;
+    font-weight: 600;
     white-space: nowrap;
     transition: .3s;
 }
 
-.nav a:hover,
-.nav a.active {
-    color: var(--blue);
+.header .nav a:hover,
+.header .nav a.active {
+    color: #078bd0;
 }
 
-.nav a.active {
-    border-bottom: 2px solid var(--navy);
-}
-
-.login {
-    background: var(--navy);
-    color: white;
-    padding: 10px 19px;
-    border-radius: 30px;
-    font-size: 14px;
+.header .login {
+    background: #14265f;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 17px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-.hamb {
+.header .hamb {
     display: none;
     border: 0;
-    background: transparent;
-    color: var(--navy);
-    font-size: 27px;
+    background: #14265f;
+    color: #fff;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 19px;
     cursor: pointer;
 }
 
-/* HERO */
-
-.hero {
-    width: 100%;
-    min-height: 340px;
+/* الواجهة الرئيسية */
+.services-hero {
+    min-height: 190px;
     background:
-        linear-gradient(90deg, rgba(235,245,255,.08), rgba(255,255,255,.30)),
-        url("business-dashboard.png") center center / cover no-repeat;
+        linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.2)),
+        url('business-dashboard.png') center/cover no-repeat;
     display: flex;
     align-items: center;
-    padding: 35px 8%;
+    justify-content: flex-start;
+    padding: 25px 35px;
 }
 
 .hero-content {
-    width: 52%;
+    width: 48%;
     text-align: right;
 }
 
-.hero-label {
-    color: #3983c9;
-    font-size: 17px;
+.hero-tag {
+    color: #078bd0;
+    font-size: 16px;
     font-weight: 700;
-    display: block;
-    margin-bottom: 5px;
 }
 
-.hero h1 {
-    font-size: clamp(30px, 3.2vw, 43px);
-    line-height: 1.5;
-    color: var(--navy);
-    margin-bottom: 12px;
+.hero-content h1 {
+    color: #14265f;
+    font-size: 29px;
+    line-height: 1.4;
+    margin: 2px 0 5px;
     font-weight: 800;
 }
 
-.hero h1 span {
-    color: var(--blue);
+.hero-content h1 span {
+    color: #078bd0;
 }
 
-.hero p {
-    font-size: 14px;
-    line-height: 2;
-    color: #334663;
-    max-width: 540px;
+.hero-content p {
+    color: #222;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 12px;
 }
 
 .hero-btn {
     display: inline-block;
-    margin-top: 17px;
-    background: var(--navy);
-    color: white;
-    padding: 10px 23px;
-    border-radius: 8px;
-    font-size: 14px;
+    background: #14265f;
+    color: #fff;
+    text-decoration: none;
+    padding: 7px 17px;
+    border-radius: 7px;
+    font-size: 12px;
     transition: .3s;
 }
 
 .hero-btn:hover {
-    background: var(--blue);
+    background: #078bd0;
 }
 
-/* SERVICES */
-
+/* قسم الخدمات */
 .services-section {
-    padding: 40px 7% 50px;
-    background: var(--bg);
-}
-
-.section-heading {
+    padding: 12px 7% 22px;
+    background: #f7f8fa;
     text-align: center;
-    margin-bottom: 35px;
 }
 
-.english {
-    display: block;
-    direction: ltr;
-    color: #8998ad;
+.section-label {
+    color: #078bd0;
     font-size: 13px;
-    letter-spacing: 3px;
-    margin-bottom: 5px;
+    letter-spacing: 2px;
+    font-weight: 700;
 }
 
-.section-heading h2 {
-    font-size: 28px;
+.section-title {
+    font-size: 21px;
+    color: #14265f;
+    margin: 0 0 2px;
     font-weight: 800;
-    color: var(--navy);
 }
 
-.section-heading p {
-    font-size: 14px;
-    color: #718096;
-    margin-top: 8px;
+.section-description {
+    color: #333;
+    font-size: 12px;
+    margin-bottom: 16px;
 }
 
 .services-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 28px;
-    max-width: 1250px;
+    gap: 18px 13%;
+    max-width: 900px;
     margin: auto;
 }
 
 .service-card {
-    min-height: 115px;
-    background: #e9effb;
-    border-radius: 13px;
+    background: #e5edff;
+    border-radius: 11px;
+    min-height: 88px;
+    padding: 13px 17px;
     display: flex;
     align-items: center;
-    gap: 17px;
-    padding: 20px 24px;
+    gap: 13px;
+    text-align: right;
     transition: .3s;
 }
 
 .service-card:hover {
-    background: #dceaff;
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(20,38,95,.1);
 }
 
 .service-icon {
-    width: 52px;
-    height: 52px;
-    min-width: 52px;
-    background: #d4e5ff;
-    border-radius: 11px;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    background: #c6dcff;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    color: #14265f;
+    font-size: 21px;
 }
 
-.service-icon svg {
-    width: 27px;
-    height: 27px;
-    stroke: #087fc0;
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.service-info h3 {
+    font-size: 14px;
+    color: #14265f;
+    margin-bottom: 4px;
+    font-weight: 800;
 }
 
-.service-text {
-    text-align: right;
+.service-info p {
+    color: #333;
+    font-size: 10px;
+    line-height: 1.7;
 }
 
-.service-text h3 {
-    font-size: 17px;
-    color: #17346c;
-    margin-bottom: 5px;
-}
-
-.service-text p {
-    color: #65758c;
-    font-size: 12px;
-    line-height: 1.9;
-}
-
-.service-text a {
-    color: #3288c5;
-    font-size: 11px;
+.service-info a {
     display: inline-block;
+    color: #078bd0;
+    font-size: 11px;
+    text-decoration: none;
     margin-top: 5px;
 }
 
-<!-- WHY ORGA DU -->
-
-.why-features {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    width: 100%;
-    max-width: 1050px;
-    margin: auto;
-    direction: rtl;
+/* لماذا ORGA DU */
+.why-banner {
+    min-height: 135px;
+    background:
+        linear-gradient(rgba(5,22,65,.2), rgba(5,22,65,.2)),
+        url('security.png') center/cover no-repeat;
+    color: #fff;
+    padding: 12px 7%;
 }
 
-.why-feature {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 12px 8px;
-    border-left: 1px solid #dce4ef;
-    gap: 8px;
-}
-
-.why-feature:last-child {
-    border-left: none;
-}
-
-.why-feature svg {
-    display: block;
-    width: 35px;
-    height: 35px;
-    flex-shrink: 0;
-    stroke: #168ac5;
-    fill: none;
-    stroke-width: 1.8;
-}
-
-.why-feature p {
-    display: block;
-    width: 100%;
-    position: static;
-    margin: 0;
-    text-align: center;
-    color: #68758b;
-    font-size: 13px;
-    line-height: 1.8;
-}
-
-<!-- BLUE FULL WIDTH IMAGE -->
-
-<section class="why-banner">
-    <img src="security.png" alt="حلول ORGA DU التقنية">
-</section>
-<!-- BLUE FULL WIDTH IMAGE -->
-
-<section class="why-banner">
-    <img src="security.png" alt="حلول ORGA DU التقنية">
-</section>
-
-.why-section {
-    background: #f6f8fb;
-    padding: 35px 7%;
-    text-align: center;
-}
-
-.why-section h2 {
-    color: var(--navy);
-    font-size: 24px;
-    font-weight: 800;
-    margin-bottom: 25px;
+.why-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: right;
 }
 
 .why-features {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    max-width: 1100px;
-    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    max-width: 650px;
+    margin-right: auto;
 }
 
 .why-feature {
-    padding: 15px;
-    border-left: 1px solid #d5dfed;
+    flex: 1;
+    text-align: center;
+    padding: 0 10px;
+    border-left: 1px solid rgba(255,255,255,.5);
 }
 
 .why-feature:last-child {
-    border-left: none;
+    border-left: 0;
 }
 
-.feature-icon {
-    width: 43px;
-    height: 43px;
-    margin: 0 auto 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.feature-icon svg {
-    width: 35px;
-    height: 35px;
-    stroke: var(--blue);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+.why-feature .feature-icon {
+    font-size: 27px;
+    color: #76c5ff;
+    display: block;
+    margin-bottom: 3px;
 }
 
 .why-feature p {
-    color: var(--navy);
-    font-size: 13px;
-    line-height: 1.9;
+    font-size: 10px;
+    line-height: 1.6;
+    color: #fff;
 }
 
-/* FULL IMAGE */
-
-.full-image {
-    width: 100%;
-    overflow: hidden;
-    line-height: 0;
-}
-
-.full-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-/* CLOSING */
-
+/* البنر الختامي */
 .closing-banner {
-    min-height: 220px;
-    width: 100%;
-    background: url("blue-wave.png") center center / cover no-repeat;
+    min-height: 125px;
+    background: url('blue-wave.png') center/cover no-repeat;
     display: flex;
     align-items: center;
-    justify-content: center;
-    padding: 35px 20px;
-    text-align: center;
+    padding: 20px 8%;
 }
 
 .closing-content {
-    width: 100%;
-    text-align: center;
+    width: 55%;
+    text-align: right;
 }
 
 .closing-content h2 {
-    color: var(--navy);
-    font-size: clamp(27px, 3vw, 36px);
+    color: #14265f;
+    font-size: 23px;
     font-weight: 800;
-    line-height: 1.7;
-    margin-bottom: 10px;
+    margin-bottom: 5px;
 }
 
 .closing-content h2 span {
-    color: var(--blue);
+    color: #078bd0;
 }
 
 .closing-content p {
-    width: 100%;
-    color: #65758b;
-    font-size: 14px;
-    line-height: 2;
-    text-align: center;
+    color: #333;
+    font-size: 12px;
 }
 
-/* FOOTER */
-
+/* الفوتر */
 .footer {
-    padding: 22px 6%;
-    background: #f0f5fc;
-    border-top: 1px solid #d5e1f0;
+    background: #14265f;
+    color: #fff;
     text-align: center;
+    padding: 12px;
+    font-size: 11px;
 }
 
-.footer p {
-    color: #68758b;
-    font-size: 13px;
-}
-
-.footer strong {
-    color: var(--blue);
-}
-
-/* RESPONSIVE */
-
-@media(max-width:1000px) {
+/* الجوال */
+@media(max-width:850px) {
     .header {
-        min-height: 85px;
-        margin: 0 10px;
-        padding: 10px 15px;
+        flex-wrap: wrap;
+        padding: 10px 14px;
+        gap: 12px;
     }
 
-    .logo {
-        font-size: 24px;
-    }
-
-    .gear {
-        font-size: 31px;
-    }
-
-    .nav {
-        gap: 13px;
-    }
-
-    .nav a {
-        font-size: 13px;
-    }
-
-    .login {
-        font-size: 12px;
-        padding: 9px 12px;
-    }
-
-    .hero {
-        min-height: 280px;
-    }
-}
-
-/* MOBILE */
-
-@media(max-width:700px) {
-    .header {
-        min-height: 75px;
-        padding: 10px 12px;
-    }
-
-    .hamb {
+    .header .hamb {
         display: block;
     }
 
-    .nav {
+    .header .nav {
         display: none;
-        position: absolute;
-        top: 75px;
-        right: 0;
-        left: 0;
-        background: white;
-        box-shadow: 0 10px 25px #14265f20;
-        border-radius: 12px;
-        padding: 15px;
+        width: 100%;
         flex-direction: column;
         align-items: stretch;
+        gap: 0;
+        order: 4;
     }
 
-    .nav.open {
+    .header .nav.show {
         display: flex;
     }
 
-    .nav a {
-        padding: 9px;
-        font-size: 14px;
+    .header .nav a {
+        padding: 10px;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 13px;
     }
 
-    .logo {
-        font-size: 21px;
-    }
-
-    .gear {
-        font-size: 27px;
-    }
-
-    .login {
+    .header .login {
         font-size: 11px;
-        padding: 8px 10px;
+        padding: 7px 11px;
     }
 
-    .hero {
-        min-height: 240px;
-        padding: 25px 5%;
+    .services-hero {
+        min-height: 180px;
+        padding: 20px;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 55%;
+    }
+
+    .hero-content h1 {
+        font-size: 22px;
+    }
+
+    .services-grid {
+        gap: 12px;
+    }
+
+    .service-card {
+        padding: 10px;
+    }
+}
+
+@media(max-width:550px) {
+    .services-hero {
+        min-height: 210px;
+        background-position: 42% center;
     }
 
     .hero-content {
         width: 65%;
     }
 
-    .hero h1 {
-        font-size: 25px;
+    .hero-content h1 {
+        font-size: 19px;
     }
 
-    .hero p {
+    .hero-content p {
         font-size: 10px;
     }
 
-    .services-section {
-        padding: 30px 4%;
-    }
-
-    .section-heading {
-        margin-bottom: 23px;
-    }
-
-    .section-heading h2 {
-        font-size: 23px;
-    }
-
-    .section-heading p {
-        font-size: 11px;
-    }
-
     .services-grid {
-        gap: 13px;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 
-    .service-card {
-        min-height: 105px;
-        padding: 10px;
-        gap: 8px;
-    }
-
-    .service-icon {
-        width: 36px;
-        height: 36px;
-        min-width: 36px;
-    }
-
-    .service-icon svg {
-        width: 21px;
-        height: 21px;
-    }
-
-    .service-text h3 {
-        font-size: 11px;
-    }
-
-    .service-text p,
-    .service-text a {
-        font-size: 9px;
-    }
-
-    .why-section {
-        padding: 25px 4%;
-    }
-
-    .why-section h2 {
-        font-size: 20px;
+    .why-banner {
+        padding: 15px 10px;
     }
 
     .why-features {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 15px;
+        flex-wrap: wrap;
     }
 
     .why-feature {
-        padding: 12px;
-        border: none;
+        flex: 0 0 50%;
+        margin-bottom: 10px;
     }
 
-    .why-feature p {
-        font-size: 11px;
-    }
-
-    .full-image img {
-        width: 100%;
-        height: auto;
-    }
-
-    .closing-banner {
-        min-height: 155px;
-        padding: 25px 12px;
+    .closing-content {
+        width: 65%;
     }
 
     .closing-content h2 {
-        font-size: 23px;
-    }
-
-    .closing-content p {
-        font-size: 10px;
-    }
-}
-
-@media(max-width:400px) {
-    .services-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .service-card {
-        min-height: 90px;
-        padding: 13px;
-    }
-
-    .hero-content {
-        width: 75%;
+        font-size: 18px;
     }
 }
 </style>
@@ -659,8 +438,7 @@ a {
 
 <body>
 
-<!-- HEADER -->
-
+<!-- الشريط العلوي -->
 <header class="header">
 
     <a class="logo" href="index.html">
@@ -668,172 +446,143 @@ a {
         <span>Orga<strong>DU</strong></span>
     </a>
 
-    <button class="hamb"
-            aria-label="فتح القائمة"
-            aria-expanded="false">☰</button>
+    <button class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
     <nav class="nav">
         <a href="index.html">الرئيسية</a>
-        <a href="about.html">عن orga</a>
-        <a class="active" href="services.html">خدماتنا</a>
+        <a href="about.html">عن ORGA</a>
+        <a href="services.html" class="active">خدماتنا</a>
         <a href="services.html#pricing">الأسعار</a>
         <a href="about.html#blog">المدونة</a>
         <a href="contact.html">تواصل معنا</a>
     </nav>
 
-    <a class="login" href="contact.html">
-        تسجيل الدخول
-    </a>
+    <a class="login" href="contact.html">♟ تسجيل الدخول</a>
 
 </header>
 
-<!-- HERO -->
-
-<section class="hero">
-
+<!-- الواجهة الرئيسية -->
+<section class="services-hero">
     <div class="hero-content">
-
-        <span class="hero-label">خدماتنا</span>
+        <span class="hero-tag">خدماتنا</span>
 
         <h1>
-            حلول متكاملة<br>
-            لدعم نمو <span>أعمالك</span>
+            حلول متكاملة
+            <span>لدعم نمو أعمالك</span>
         </h1>
 
         <p>
-            نقدم مجموعة من الخدمات التقنية المصممة خصيصاً لتلبية احتياجاتك،
-            وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة واحترافية.
+            نقدم مجموعة من الخدمات التقنية المتخصصة المصممة لتلبية احتياجاتك،
+            وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.
         </p>
 
-        <a href="#services" class="hero-btn">
-            اكتشف خدماتنا
-        </a>
-
+        <a href="#services" class="hero-btn">اكتشف خدماتنا</a>
     </div>
-
 </section>
 
-<!-- SERVICES -->
-
+<!-- خدماتنا -->
 <section class="services-section" id="services">
 
-    <div class="section-heading">
-        <span class="english">— OUR SERVICES —</span>
-        <h2>خدماتنا</h2>
-        <p>
-            مجموعة من الخدمات التقنية التي تساعدك على إدارة أعمالك بكفاءة وفعالية
-        </p>
-    </div>
+    <div class="section-label">OUR SERVICES</div>
+
+    <h2 class="section-title">خدماتنا</h2>
+
+    <p class="section-description">
+        مجموعة من الخدمات الاحترافية التي تساعدك على إدارة أعمالك بكفاءة وفعالية.
+    </p>
 
     <div class="services-grid">
 
-        <article class="service-card">
-            <div class="service-icon">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <path d="M3 9h18M9 21V9"/>
-                    <path d="M12 6h5"/>
-                </svg>
-            </div>
-            <div class="service-text">
-                <h3>تقنية الأنظمة</h3>
+        <div class="service-card">
+            <div class="service-icon">▱</div>
+            <div class="service-info">
+                <h3>تهيئة الأنظمة</h3>
                 <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
                 <a href="contact.html">معرفة المزيد ←</a>
             </div>
-        </article>
+        </div>
 
-        <article class="service-card">
-            <div class="service-icon">
-                <svg viewBox="0 0 24 24">
-                    <path d="M3 12a9 9 0 0 1 18 0"/>
-                    <path d="M3 12v5h4v-5H3z"/>
-                    <path d="M17 12v5h4v-5h-4z"/>
-                    <path d="M17 19c-1 2-3 2-5 2"/>
-                </svg>
-            </div>
-            <div class="service-text">
+        <div class="service-card">
+            <div class="service-icon">◉</div>
+            <div class="service-info">
                 <h3>الدعم الفني</h3>
-                <p>مساعدة سريعة وفعالة لحل استفساراتك التقنية.</p>
+                <p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p>
                 <a href="contact.html">معرفة المزيد ←</a>
             </div>
-        </article>
+        </div>
 
-        <article class="service-card">
-            <div class="service-icon">
-                <svg viewBox="0 0 24 24">
-                    <rect x="3" y="4" width="18" height="14" rx="2"/>
-                    <path d="M8 22h8M12 18v4"/>
-                    <path d="m10 9 5 2-5 2z"/>
-                </svg>
-            </div>
-            <div class="service-text">
+        <div class="service-card">
+            <div class="service-icon">♟</div>
+            <div class="service-info">
                 <h3>التدريب</h3>
-                <p>برامج تدريبية متخصصة لتسهيل استخدام الأنظمة.</p>
+                <p>برامج تدريبية متخصصة لتمكين فريق عملك من استخدام الأنظمة.</p>
                 <a href="contact.html">معرفة المزيد ←</a>
             </div>
-        </article>
+        </div>
 
-        <article class="service-card">
-            <div class="service-icon">
-                <svg viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9"/>
-                    <path d="M9.5 9a2.5 2.5 0 1 1 4.5 1.5c-1.5 1-2 1.5-2 3"/>
-                    <path d="M12 17h.01"/>
-                </svg>
-            </div>
-            <div class="service-text">
+        <div class="service-card">
+            <div class="service-icon">●</div>
+            <div class="service-info">
                 <h3>الاستشارات التقنية</h3>
-                <p>استشارات متخصصة لمساعدتك في اختيار الحل التقني الأمثل.</p>
+                <p>استشارات متخصصة لمساعدتك في اتخاذ القرار التقني الأمثل.</p>
                 <a href="contact.html">معرفة المزيد ←</a>
             </div>
-        </article>
+        </div>
 
     </div>
-
 </section>
 
-<!-- FULL IMAGE -->
+<!-- لماذا ORGA DU -->
+<section class="why-banner">
 
-<section class="full-image">
-    <img src="security.png" alt="حلول ORGA DU التقنية">
+    <h2 class="why-title">لماذا ORGA DU؟</h2>
+
+    <div class="why-features">
+
+        <div class="why-feature">
+            <span class="feature-icon">♢</span>
+            <p>أمان عالٍ<br>وموثوقية تامة</p>
+        </div>
+
+        <div class="why-feature">
+            <span class="feature-icon">ϟ</span>
+            <p>دعم سريع<br>ومستمر</p>
+        </div>
+
+        <div class="why-feature">
+            <span class="feature-icon">☆</span>
+            <p>كفاءة عالية<br>في حلول الأعمال</p>
+        </div>
+
+        <div class="why-feature">
+            <span class="feature-icon">♧</span>
+            <p>شراكات تقنية<br>لنجاحك</p>
+        </div>
+
+    </div>
 </section>
 
-<!-- CLOSING -->
-
+<!-- البنر الختامي -->
 <section class="closing-banner">
 
     <div class="closing-content">
-
-        <h2>
-            حلول تقنية <span>تصنع الفرق</span>
-        </h2>
-
-        <p>
-            نبتكر حلولاً رقمية تساعد أعمالك على التطور والنمو وتحقيق أهدافك.
-        </p>
-
+        <h2>حلول تقنية <span>تصنع الفرق</span></h2>
+        <p>نبتكر حلولاً رقمية تساعد أعمالك على التطور والنمو.</p>
     </div>
 
 </section>
 
-<!-- FOOTER -->
-
 <footer class="footer">
-    <p>
-        ORGA<strong>DU</strong>
-        | جميع الحقوق محفوظة
-    </p>
+    © 2026 ORGA DU - جميع الحقوق محفوظة
 </footer>
 
-<!-- MENU SCRIPT -->
-
 <script>
-const menuButton = document.querySelector(".hamb");
-const navigation = document.querySelector(".nav");
+const menuButton = document.querySelector('.hamb');
+const navigation = document.querySelector('.nav');
 
-menuButton.addEventListener("click", function () {
-    const isOpen = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", isOpen);
+menuButton.addEventListener('click', function() {
+    const isOpen = navigation.classList.toggle('show');
+    menuButton.setAttribute('aria-expanded', isOpen);
 });
 </script>
 
