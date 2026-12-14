@@ -4,62 +4,330 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORGA DU | من نحن</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Cairo',sans-serif;background:#f5f7fa;color:#10234d}
-header{background:#fff;border:1px solid #b6d5e9;border-radius:10px;margin:10px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.logo{font-size:23px;font-weight:800;color:#075486;white-space:nowrap;direction:ltr}
-.logo b{color:#09204d}
-nav{display:flex;gap:20px}
-nav a{font-size:12px;color:#222;text-decoration:none;white-space:nowrap}
-nav a.active{color:#1685b8}
-.login{background:#091e50;color:white;border-radius:20px;padding:5px 13px;text-decoration:none;font-size:11px;white-space:nowrap}
-.hero{min-height:230px;background:linear-gradient(90deg,#f5f9ffdd,#eaf3ffcc),url('cloud-solutions.png') center/cover;display:flex;align-items:center;padding:30px 5%}
-.hero-text{width:52%;margin-right:auto}
-.hero h1{font-size:34px;line-height:1.5}
-.hero p{font-size:12px;line-height:2;margin-top:10px}
-section{padding:25px 6%}
-h2{font-size:20px;color:#092452;margin-bottom:12px}
-.about-intro{text-align:right}
-.about-intro p{font-size:13px;line-height:2;color:#333}
-.vision{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:20px}
-.info{display:flex;align-items:center;gap:15px}
-.icon{width:55px;height:55px;min-width:55px;border-radius:50%;background:#e2edff;color:#087bb6;display:grid;place-items:center;font-size:25px}
-.info h3{font-size:15px;color:#163b6d}
-.info p{font-size:11px;line-height:1.9;color:#333}
-.values{text-align:center;background:#fff}
-.values-list{display:grid;grid-template-columns:repeat(5,1fr);gap:15px;margin-top:25px}
-.value{background:#e4edff;border-radius:10px;padding:18px 5px;color:#0b3470}
-.value b{display:block;color:#087db5;font-size:25px}
-.value p{font-size:12px}
-.journey{display:flex;align-items:center;gap:25px;background:#f0f5ff}
-.journey img{width:48%;height:130px;object-fit:cover}
-.journey p,.bottom-info p{font-size:12px;line-height:2;color:#333}
-.more{display:inline-block;background:#092052;color:white;padding:8px 20px;border-radius:8px;text-decoration:none;font-size:11px;margin-top:12px}
-.bottom-info{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-footer{text-align:center;padding:20px;background:#e9f3ff;font-size:11px}
-@media(max-width:650px){
-header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-around;gap:4px}nav a{font-size:9px}
-.hero{min-height:200px}.hero-text{width:65%}.hero h1{font-size:24px}
-.vision,.bottom-info{grid-template-columns:1fr}
-.values-list{grid-template-columns:repeat(3,1fr)}
-.journey{flex-direction:column}.journey img{width:100%}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: #f5f7fa;
+    color: #10234d;
+}
+
+/* الهيدر الموحد */
+header.header {
+    width: 100%;
+    min-height: 65px;
+    background: #fff;
+    border-top: 5px solid #252525;
+    border-bottom: 1px solid #ddd;
+    margin: 0;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    direction: rtl;
+    position: relative;
+    z-index: 1000;
+}
+
+.header .logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #132469;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.header .logo .gear {
+    color: #168bc5;
+    font-size: 30px;
+}
+
+.header .logo strong {
+    color: #168bc5;
+}
+
+.header .nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.header .nav a {
+    font-size: 14px;
+    color: #222;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.header .nav a:hover,
+.header .nav a.active {
+    color: #168bc5;
+}
+
+.header .login {
+    background: #132469;
+    color: white;
+    border-radius: 20px;
+    padding: 9px 15px;
+    text-decoration: none;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.header .hamb {
+    display: none;
+}
+
+/* محتوى الصفحة */
+.hero {
+    min-height: 230px;
+    background: linear-gradient(90deg,#f5f9ffdd,#eaf3ffcc),url('cloud-solutions.png') center/cover;
+    display: flex;
+    align-items: center;
+    padding: 30px 5%;
+}
+
+.hero-text {
+    width: 52%;
+    margin-right: auto;
+}
+
+.hero h1 {
+    font-size: 34px;
+    line-height: 1.5;
+}
+
+.hero p {
+    font-size: 12px;
+    line-height: 2;
+    margin-top: 10px;
+}
+
+section {
+    padding: 25px 6%;
+}
+
+h2 {
+    font-size: 20px;
+    color: #092452;
+    margin-bottom: 12px;
+}
+
+.about-intro {
+    text-align: right;
+}
+
+.about-intro p {
+    font-size: 13px;
+    line-height: 2;
+    color: #333;
+}
+
+.vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icon {
+    width: 55px;
+    height: 55px;
+    min-width: 55px;
+    border-radius: 50%;
+    background: #e2edff;
+    color: #087bb6;
+    display: grid;
+    place-items: center;
+    font-size: 25px;
+}
+
+.info h3 {
+    font-size: 15px;
+    color: #163b6d;
+}
+
+.info p {
+    font-size: 11px;
+    line-height: 1.9;
+    color: #333;
+}
+
+.values {
+    text-align: center;
+    background: #fff;
+}
+
+.values-list {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.value {
+    background: #e4edff;
+    border-radius: 10px;
+    padding: 18px 5px;
+    color: #0b3470;
+}
+
+.value b {
+    display: block;
+    color: #087db5;
+    font-size: 25px;
+}
+
+.value p {
+    font-size: 12px;
+}
+
+.journey {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    background: #f0f5ff;
+}
+
+.journey img {
+    width: 48%;
+    height: 130px;
+    object-fit: cover;
+}
+
+.journey p,
+.bottom-info p {
+    font-size: 12px;
+    line-height: 2;
+    color: #333;
+}
+
+.more {
+    display: inline-block;
+    background: #092052;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.bottom-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #e9f3ff;
+    font-size: 11px;
+}
+
+@media(max-width:850px) {
+    header.header {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .header .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        order: 3;
+        width: 100%;
+    }
+
+    .header .nav a {
+        font-size: 12px;
+    }
+}
+
+@media(max-width:650px) {
+    .header .nav {
+        justify-content: space-around;
+        gap: 4px;
+    }
+
+    .header .nav a {
+        font-size: 9px;
+    }
+
+    .hero {
+        min-height: 200px;
+    }
+
+    .hero-text {
+        width: 65%;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .vision,
+    .bottom-info {
+        grid-template-columns: 1fr;
+    }
+
+    .values-list {
+        grid-template-columns: repeat(3,1fr);
+    }
+
+    .journey {
+        flex-direction: column;
+    }
+
+    .journey img {
+        width: 100%;
+    }
 }
 </style>
 </head>
+
 <body>
-<header>
-<a class="logo" href="index.html">◉ <b>Orga</b> DU</a>
-<nav>
-<a href="index.html">الرئيسية</a>
-<a class="active" href="about.html">عن ORGA</a>
-<a href="services.html">خدماتنا</a>
-<a href="#prices">الأسعار</a>
-<a href="#blog">المدونة</a>
-<a href="contact.html">تواصل معنا</a>
+
+<!-- الهيدر الموحد -->
+<header class="header">
+
+<a class="logo" href="index.html">
+    <span class="gear">⚙</span>
+    <span>Orga<strong>DU</strong></span>
+</a>
+
+<button class="hamb" aria-label="فتح القائمة">☰</button>
+
+<nav class="nav">
+    <a href="index.html">الرئيسية</a>
+    <a class="active" href="about.html">عن orga</a>
+    <a href="services.html">خدماتنا</a>
+    <a href="services.html#pricing">الأسعار</a>
+    <a href="about.html#blog">المدونة</a>
+    <a href="contact.html">تواصل معنا</a>
 </nav>
-<a class="login" href="#">♟ تسجيل الدخول</a>
+
+<a class="login" href="contact.html">♟ تسجيل الدخول</a>
+
 </header>
 
 <section class="hero">
@@ -72,14 +340,22 @@ header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-around;gap:4p
 <section class="about-intro">
 <h2>من نحن</h2>
 <p>شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
+
 <div class="vision">
 <div class="info">
 <div class="icon">◉</div>
-<div><h3>رؤيتنا</h3><p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p></div>
+<div>
+<h3>رؤيتنا</h3>
+<p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
 </div>
+</div>
+
 <div class="info">
 <div class="icon">🚀</div>
-<div><h3>رسالتنا</h3><p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p></div>
+<div>
+<h3>رسالتنا</h3>
+<p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
+</div>
 </div>
 </div>
 </section>
@@ -108,19 +384,27 @@ header{flex-wrap:wrap}nav{order:3;width:100%;justify-content:space-around;gap:4p
 <div>
 <div class="info">
 <div class="icon">♟</div>
-<div><h2>فريقنا</h2><p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p></div>
+<div>
+<h2>فريقنا</h2>
+<p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
+</div>
 </div>
 <a class="more" href="contact.html">تعرف على فريقنا ←</a>
 </div>
+
 <div>
 <div class="info">
 <div class="icon">🏆</div>
-<div><h2>إنجازاتنا</h2><p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p></div>
+<div>
+<h2>إنجازاتنا</h2>
+<p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p>
+</div>
 </div>
 <a class="more" href="services.html">شاهد إنجازاتنا ←</a>
 </div>
 </section>
 
 <footer>ORGA DU | حلول تقنية تصنع الفرق</footer>
+
 </body>
 </html>
