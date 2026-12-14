@@ -1,123 +1,167 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="ORGA DU حلول الأعمال الذكية">
 <title>ORGA DU | حلول الأعمال</title>
 
 <link rel="stylesheet" href="style.css">
 
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-/* الهيدر العلوي */
-.top-header {
+/* الشريط العلوي الموحد */
+
+.header {
     width: 100%;
-    min-height: 65px;
+    min-height: 62px;
+    padding: 7px 22px;
     background: #fff;
-    border-top: 5px solid #252525;
-    border-bottom: 1px solid #d9d9d9;
+    border: 1px solid #c8d9e8;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 18px;
-    box-sizing: border-box;
     direction: rtl;
-    font-family: Arial, sans-serif;
+    box-sizing: border-box;
     position: relative;
-    z-index: 1000;
+    z-index: 999;
+    font-family: 'Cairo', sans-serif;
 }
 
 /* الشعار */
-.top-header .logo {
+
+.header .logo {
     display: flex;
     align-items: center;
-    gap: 5px;
-    color: #132469;
+    gap: 3px;
     text-decoration: none;
-    font-size: 27px;
-    font-weight: bold;
+    color: #14265f;
+    font-size: 25px;
+    font-weight: 800;
     white-space: nowrap;
 }
 
-.top-header .logo .gear {
-    color: #168bc5;
-    font-size: 30px;
+.header .logo strong {
+    color: #078bd0;
 }
 
-.top-header .logo strong {
-    color: #168bc5;
+.header .gear {
+    color: #078bd0;
+    font-size: 24px;
 }
 
-/* روابط القائمة */
-.top-header .nav {
+/* القائمة */
+
+.header .nav {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 25px;
+    gap: 24px;
 }
 
-.top-header .nav a {
+.header .nav a {
     color: #222;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 600;
     white-space: nowrap;
     transition: 0.3s;
 }
 
-.top-header .nav a:hover,
-.top-header .nav a.active {
-    color: #168bc5;
+.header .nav a:hover,
+.header .nav a.active {
+    color: #078bd0;
 }
 
 /* تسجيل الدخول */
-.top-header .login {
-    background: #132469;
-    color: #fff;
+
+.header .login {
+    background: #14265f;
+    color: white;
     text-decoration: none;
-    padding: 9px 15px;
-    border-radius: 20px;
+    padding: 8px 17px;
+    border-radius: 25px;
     font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
+    transition: 0.3s;
 }
 
-/* إخفاء زر القائمة في الشاشات الكبيرة */
-.top-header .hamb {
-    display: none;
+.header .login:hover {
+    background: #078bd0;
 }
+
+/* زر القائمة */
+
+.header .hamb {
+    display: none;
+    border: none;
+    background: #14265f;
+    color: white;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+/* الجوال */
 
 @media (max-width: 850px) {
-    .top-header {
+
+    .header {
         flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px;
+        padding: 10px 14px;
     }
 
-    .top-header .nav {
-        flex-wrap: wrap;
-        gap: 12px;
-        order: 3;
+    .header .hamb {
+        display: block;
+    }
+
+    .header .nav {
+        display: none;
         width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        order: 4;
+        padding-top: 10px;
     }
 
-    .top-header .nav a {
-        font-size: 12px;
+    .header .nav.show {
+        display: flex;
     }
+
+    .header .nav a {
+        padding: 10px;
+        border-bottom: 1px solid #edf1f5;
+    }
+
+    .header .login {
+        font-size: 11px;
+        padding: 7px 11px;
+    }
+
 }
 </style>
 </head>
 
 <body>
 
-<header class="top-header">
+<!-- الشريط العلوي -->
+
+<header class="header">
 
     <a class="logo" href="index.html">
-        <span class="gear">⚙</span>
+        <span class="gear">◉</span>
         <span>Orga<strong>DU</strong></span>
     </a>
 
+    <button class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+
     <nav class="nav">
         <a class="active" href="index.html">الرئيسية</a>
-        <a href="about.html">عن orga</a>
+        <a href="about.html">عن ORGA</a>
         <a href="services.html">خدماتنا</a>
         <a href="services.html#pricing">الأسعار</a>
         <a href="about.html#blog">المدونة</a>
@@ -128,6 +172,8 @@
 
 </header>
 
+<!-- محتوى الصفحة الرئيسية -->
+
 <main>
 
 <section class="hero">
@@ -137,9 +183,14 @@
     </div>
 
     <div class="hero-text">
-        <span class="pill" id="heroKicker">مرحبًا بكم في عالم الأعمال الذكية</span>
 
-        <h1 id="heroTitle">لحلول الأعمال <b>ORGA</b></h1>
+        <span class="pill" id="heroKicker">
+            مرحبًا بكم في عالم الأعمال الذكية
+        </span>
+
+        <h1 id="heroTitle">
+            لحلول الأعمال <b>ORGA</b>
+        </h1>
 
         <p id="heroDesc">
             نطلق لنظام المحاسبة والمستودعات أون لاين رسميًا في 2026.
@@ -158,6 +209,7 @@
         </div>
 
         <div class="slider-controls">
+
             <button id="prev" aria-label="السابق">‹</button>
 
             <div class="dots">
@@ -168,24 +220,64 @@
             </div>
 
             <button id="next" aria-label="التالي">›</button>
+
             <span id="slideCount">01 / 04</span>
+
         </div>
+
     </div>
 
 </section>
 
 <section class="stats">
-    <div><b>18.0+</b><span>عميل سعيد</span></div>
-    <div><b>99.9%</b><span>معدل التشغيل</span></div>
-    <div><b>24/7</b><span>دعم فني</span></div>
-    <div><i>☁</i><span>على السحابة</span></div>
-    <div><i>ϟ</i><span>دعم فني متواصل</span></div>
-    <div><i>◈</i><span>آمن وموثوق</span></div>
+
+    <div>
+        <b>18.0+</b>
+        <span>عميل سعيد</span>
+    </div>
+
+    <div>
+        <b>99.9%</b>
+        <span>معدل التشغيل</span>
+    </div>
+
+    <div>
+        <b>24/7</b>
+        <span>دعم فني</span>
+    </div>
+
+    <div>
+        <i>☁</i>
+        <span>على السحابة</span>
+    </div>
+
+    <div>
+        <i>ϟ</i>
+        <span>دعم فني متواصل</span>
+    </div>
+
+    <div>
+        <i>◈</i>
+        <span>آمن وموثوق</span>
+    </div>
+
 </section>
 
 </main>
 
 <script src="script.js"></script>
+
+<script>
+const menuButton = document.querySelector('.hamb');
+const navigation = document.querySelector('.nav');
+
+menuButton.addEventListener('click', function () {
+    navigation.classList.toggle('show');
+
+    const isOpen = navigation.classList.contains('show');
+    menuButton.setAttribute('aria-expanded', isOpen);
+});
+</script>
 
 </body>
 </html>
