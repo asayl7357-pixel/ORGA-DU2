@@ -1,5 +1,191 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ORGA DU حلول الأعمال الذكية"><title>ORGA DU | حلول الأعمال</title><link rel="stylesheet" href="style.css"></head><body>
-<header class="header"><a class="logo" href="index.html"><span class="gear">⚙</span><span>Orga<strong>DU</strong></span></a><button class="hamb" aria-label="فتح القائمة">☰</button><nav class="nav"><a class="active" href="index.html">الرئيسية</a><a href="about.html">عن orga</a><a href="services.html">خدماتنا</a><a href="services.html#pricing">الأسعار</a><a href="about.html#blog">المدونة</a><a href="contact.html">تواصل معنا</a></nav><a class="login" href="contact.html">♟ تسجيل الدخول</a></header>
-<main><section class="hero"><div class="hero-image"><img id="heroImage" src="dashboard-orga.png" alt="صورة توضيحية لحلول ORGA"></div><div class="hero-text"><span class="pill" id="heroKicker">مرحبًا بكم في عالم الأعمال الذكية</span><h1 id="heroTitle">لحلول الأعمال <b>ORGA</b></h1><p id="heroDesc">نطلق لنظام المحاسبة والمستودعات أون لاين رسميًا في 2026. نركز على ابتكار برامج مميزة ومتكاملة تناسب أنشطتكم التجارية الفريدة، لتجربة استخدام سهلة وعملية.</p><div class="actions"><a class="btn solid" href="contact.html">ابدأ تجربتك المجانية <span>←</span></a><a class="btn outline" href="services.html">▶ شاهد العرض التوضيحي</a></div><div class="slider-controls"><button id="prev" aria-label="السابق">‹</button><div class="dots"><button class="dot selected" aria-label="الشريحة الأولى"></button><button class="dot" aria-label="الشريحة الثانية"></button><button class="dot" aria-label="الشريحة الثالثة"></button><button class="dot" aria-label="الشريحة الرابعة"></button></div><button id="next" aria-label="التالي">›</button><span id="slideCount">01 / 04</span></div></div></section>
-<section class="stats"><div><b>18.0+</b><span>عميل سعيد</span></div><div><b>99.9%</b><span>معدل التشغيل</span></div><div><b>24/7</b><span>دعم فني</span></div><div><i>☁</i><span>على السحابة</span></div><div><i>ϟ</i><span>دعم فني متواصل</span></div><div><i>◈</i><span>آمن وموثوق</span></div></section>
-  <script src="script.js"></script><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ORGA DU حلول الأعمال الذكية">
+<title>ORGA DU | حلول الأعمال</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* الهيدر العلوي */
+.top-header {
+    width: 100%;
+    min-height: 65px;
+    background: #fff;
+    border-top: 5px solid #252525;
+    border-bottom: 1px solid #d9d9d9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    box-sizing: border-box;
+    direction: rtl;
+    font-family: Arial, sans-serif;
+    position: relative;
+    z-index: 1000;
+}
+
+/* الشعار */
+.top-header .logo {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #132469;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.top-header .logo .gear {
+    color: #168bc5;
+    font-size: 30px;
+}
+
+.top-header .logo strong {
+    color: #168bc5;
+}
+
+/* روابط القائمة */
+.top-header .nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.top-header .nav a {
+    color: #222;
+    text-decoration: none;
+    font-size: 14px;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+.top-header .nav a:hover,
+.top-header .nav a.active {
+    color: #168bc5;
+}
+
+/* تسجيل الدخول */
+.top-header .login {
+    background: #132469;
+    color: #fff;
+    text-decoration: none;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* إخفاء زر القائمة في الشاشات الكبيرة */
+.top-header .hamb {
+    display: none;
+}
+
+@media (max-width: 850px) {
+    .top-header {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 12px;
+    }
+
+    .top-header .nav {
+        flex-wrap: wrap;
+        gap: 12px;
+        order: 3;
+        width: 100%;
+    }
+
+    .top-header .nav a {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="top-header">
+
+    <a class="logo" href="index.html">
+        <span class="gear">⚙</span>
+        <span>Orga<strong>DU</strong></span>
+    </a>
+
+    <nav class="nav">
+        <a class="active" href="index.html">الرئيسية</a>
+        <a href="about.html">عن orga</a>
+        <a href="services.html">خدماتنا</a>
+        <a href="services.html#pricing">الأسعار</a>
+        <a href="about.html#blog">المدونة</a>
+        <a href="contact.html">تواصل معنا</a>
+    </nav>
+
+    <a class="login" href="contact.html">♟ تسجيل الدخول</a>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-image">
+        <img id="heroImage" src="dashboard-orga.png" alt="صورة توضيحية لحلول ORGA">
+    </div>
+
+    <div class="hero-text">
+        <span class="pill" id="heroKicker">مرحبًا بكم في عالم الأعمال الذكية</span>
+
+        <h1 id="heroTitle">لحلول الأعمال <b>ORGA</b></h1>
+
+        <p id="heroDesc">
+            نطلق لنظام المحاسبة والمستودعات أون لاين رسميًا في 2026.
+            نركز على ابتكار برامج مميزة ومتكاملة تناسب أنشطتكم التجارية الفريدة،
+            لتجربة استخدام سهلة وعملية.
+        </p>
+
+        <div class="actions">
+            <a class="btn solid" href="contact.html">
+                ابدأ تجربتك المجانية <span>←</span>
+            </a>
+
+            <a class="btn outline" href="services.html">
+                ▶️ شاهد العرض التوضيحي
+            </a>
+        </div>
+
+        <div class="slider-controls">
+            <button id="prev" aria-label="السابق">‹</button>
+
+            <div class="dots">
+                <button class="dot selected" aria-label="الشريحة الأولى"></button>
+                <button class="dot" aria-label="الشريحة الثانية"></button>
+                <button class="dot" aria-label="الشريحة الثالثة"></button>
+                <button class="dot" aria-label="الشريحة الرابعة"></button>
+            </div>
+
+            <button id="next" aria-label="التالي">›</button>
+            <span id="slideCount">01 / 04</span>
+        </div>
+    </div>
+
+</section>
+
+<section class="stats">
+    <div><b>18.0+</b><span>عميل سعيد</span></div>
+    <div><b>99.9%</b><span>معدل التشغيل</span></div>
+    <div><b>24/7</b><span>دعم فني</span></div>
+    <div><i>☁</i><span>على السحابة</span></div>
+    <div><i>ϟ</i><span>دعم فني متواصل</span></div>
+    <div><i>◈</i><span>آمن وموثوق</span></div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
