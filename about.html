@@ -2,12 +2,12 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORGA DU | من نحن</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
 * {
     box-sizing: border-box;
     margin: 0;
@@ -20,78 +20,100 @@ body {
     color: #10234d;
 }
 
-/* الهيدر الموحد */
+/* الشريط العلوي الموحد */
+
 header.header {
     width: 100%;
-    min-height: 65px;
+    min-height: 62px;
+    padding: 7px 22px;
     background: #fff;
-    border-top: 5px solid #252525;
-    border-bottom: 1px solid #ddd;
-    margin: 0;
-    padding: 0 18px;
+    border: 1px solid #c8d9e8;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
     direction: rtl;
     position: relative;
     z-index: 1000;
 }
 
+/* الشعار */
+
 .header .logo {
     display: flex;
     align-items: center;
-    gap: 5px;
-    color: #132469;
+    gap: 3px;
+    color: #14265f;
     text-decoration: none;
-    font-size: 27px;
+    font-size: 25px;
     font-weight: 800;
     white-space: nowrap;
 }
 
 .header .logo .gear {
-    color: #168bc5;
-    font-size: 30px;
+    color: #078bd0;
+    font-size: 24px;
 }
 
 .header .logo strong {
-    color: #168bc5;
+    color: #078bd0;
 }
+
+/* روابط القائمة */
 
 .header .nav {
     display: flex;
     align-items: center;
-    gap: 25px;
+    justify-content: center;
+    gap: 24px;
 }
 
 .header .nav a {
     font-size: 14px;
     color: #222;
     text-decoration: none;
+    font-weight: 600;
     white-space: nowrap;
     transition: 0.3s;
 }
 
 .header .nav a:hover,
 .header .nav a.active {
-    color: #168bc5;
+    color: #078bd0;
 }
 
+/* تسجيل الدخول */
+
 .header .login {
-    background: #132469;
-    color: white;
-    border-radius: 20px;
-    padding: 9px 15px;
+    background: #14265f;
+    color: #fff;
+    border-radius: 25px;
+    padding: 8px 17px;
     text-decoration: none;
     font-size: 13px;
+    font-weight: 700;
     white-space: nowrap;
+    transition: 0.3s;
 }
+
+.header .login:hover {
+    background: #078bd0;
+}
+
+/* زر القائمة */
 
 .header .hamb {
     display: none;
+    border: none;
+    background: #14265f;
+    color: white;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 19px;
+    cursor: pointer;
 }
 
 /* محتوى الصفحة */
+
 .hero {
     min-height: 230px;
     background: linear-gradient(90deg,#f5f9ffdd,#eaf3ffcc),url('cloud-solutions.png') center/cover;
@@ -245,33 +267,46 @@ footer {
     font-size: 11px;
 }
 
+/* توافق الشريط مع الجوال */
+
 @media(max-width:850px) {
+
     header.header {
         flex-wrap: wrap;
-        padding: 12px;
+        padding: 10px 14px;
+        gap: 12px;
+    }
+
+    .header .hamb {
+        display: block;
     }
 
     .header .nav {
-        flex-wrap: wrap;
-        gap: 12px;
-        order: 3;
+        display: none;
         width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        order: 4;
+    }
+
+    .header .nav.show {
+        display: flex;
     }
 
     .header .nav a {
-        font-size: 12px;
+        padding: 10px;
+        border-bottom: 1px solid #edf1f5;
+        font-size: 13px;
+    }
+
+    .header .login {
+        font-size: 11px;
+        padding: 7px 11px;
     }
 }
 
 @media(max-width:650px) {
-    .header .nav {
-        justify-content: space-around;
-        gap: 4px;
-    }
-
-    .header .nav a {
-        font-size: 9px;
-    }
 
     .hero {
         min-height: 200px;
@@ -307,19 +342,20 @@ footer {
 
 <body>
 
-<!-- الهيدر الموحد -->
+<!-- الشريط العلوي -->
+
 <header class="header">
 
 <a class="logo" href="index.html">
-    <span class="gear">⚙</span>
+    <span class="gear">◉</span>
     <span>Orga<strong>DU</strong></span>
 </a>
 
-<button class="hamb" aria-label="فتح القائمة">☰</button>
+<button class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
 <nav class="nav">
     <a href="index.html">الرئيسية</a>
-    <a class="active" href="about.html">عن orga</a>
+    <a class="active" href="about.html">عن ORGA</a>
     <a href="services.html">خدماتنا</a>
     <a href="services.html#pricing">الأسعار</a>
     <a href="about.html#blog">المدونة</a>
@@ -329,6 +365,8 @@ footer {
 <a class="login" href="contact.html">♟ تسجيل الدخول</a>
 
 </header>
+
+<!-- محتوى الصفحة -->
 
 <section class="hero">
 <div class="hero-text">
@@ -342,6 +380,7 @@ footer {
 <p>شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
 
 <div class="vision">
+
 <div class="info">
 <div class="icon">◉</div>
 <div>
@@ -357,11 +396,13 @@ footer {
 <p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
 </div>
 </div>
+
 </div>
 </section>
 
 <section class="values">
 <h2>قيمنا ومبادئنا</h2>
+
 <div class="values-list">
 <div class="value"><b>★</b><p>التميز</p></div>
 <div class="value"><b>◆</b><p>الشراكة</p></div>
@@ -373,6 +414,7 @@ footer {
 
 <section class="journey">
 <img src="growth-roadmap.png" alt="رحلتنا">
+
 <div>
 <h2>رحلتنا</h2>
 <p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
@@ -381,6 +423,7 @@ footer {
 </section>
 
 <section class="bottom-info">
+
 <div>
 <div class="info">
 <div class="icon">♟</div>
@@ -402,9 +445,22 @@ footer {
 </div>
 <a class="more" href="services.html">شاهد إنجازاتنا ←</a>
 </div>
+
 </section>
 
 <footer>ORGA DU | حلول تقنية تصنع الفرق</footer>
+
+<script>
+const menuButton = document.querySelector('.hamb');
+const navigation = document.querySelector('.nav');
+
+menuButton.addEventListener('click', function() {
+    navigation.classList.toggle('show');
+
+    const isOpen = navigation.classList.contains('show');
+    menuButton.setAttribute('aria-expanded', isOpen);
+});
+</script>
 
 </body>
 </html>
