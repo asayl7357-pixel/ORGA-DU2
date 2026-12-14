@@ -28,3 +28,88 @@ if (heroImage) {
     heroImage.src = heroImages[currentHeroIndex];
   }, 4000);
 }
+document.addEventListener('DOMContentLoaded', () => {
+  // 1. سلايدر الهيرو (انتقال تلقائي كل 3 ثوانٍ)
+  const slider = document.querySelector('.hero-slider');
+  if (slider) {
+    const slides = Array.from(slider.querySelectorAll('.hero-slide'));
+    const dots = Array.from(slider.querySelectorAll('.dot'));
+    const INTERVAL_MS = 3000;
+
+    let currentIndex = slides.findIndex((slide) => slide.classList.contains('is-active'));
+    if (currentIndex === -1) currentIndex = 0;
+    let timerId = null;
+
+    function goToSlide(index) {
+      if (!slides.length) return;
+      currentIndex = (index + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('is-active', i === currentIndex);
+      });
+
+      dots.forEach((dot, i) => {
+        const isActive = i === currentIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-selected', String(isActive));
+      });
+    }
+
+    function startAutoPlay() {
+      stopAutoPlay();
+      if (slides.length > 1) {
+        timerId = setInterval(() => {
+          goToSlide(currentIndex + 1);
+        }, INTERVAL_MS);
+      }
+    }
+
+    function stopAutoPlay() {
+      if (timerId !== null) {
+        clearInterval(timerId);
+        timerId = null;
+      }
+    }
+
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        goToSlide(index);
+        startAutoPlay();
+      });
+    });
+
+    slider.addEventListener('mouseenter', stopAutoPlay);
+    slider.addEventListener('mouseleave', startAutoPlay);
+    slider.addEventListener('focusin', stopAutoPlay);
+    slider.addEventListener('focusout', startAutoPlay);
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopAutoPlay();
+      else startAutoPlay();
+    });
+
+    goToSlide(currentIndex);
+    startAutoPlay();
+  }
+
+  // 2. قائمة الجوال (.hamb)
+  const hamb = document.querySelector('.hamb');
+  const nav = document.querySelector('.nav');
+  if (hamb && nav) {
+    hamb.addEventListener('click', () => {
+      nav.classList.toggle('open');
+    });
+  }
+
+  // 3. نموذج التواصل (#contactForm)
+  const contactForm = document.querySelector('#contactForm');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(e.currentTarget);
+      const name = encodeURIComponent(data.get('name') || '');
+      const msg = encodeURIComponent(data.get('message') || '');
+      window.location.href = `mailto:info@orga-du.com?subject=${name}&body=${msg}`;
+    });
+  }
+});
