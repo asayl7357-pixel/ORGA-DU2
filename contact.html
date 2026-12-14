@@ -1,1 +1,918 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تواصل معنا | ORGA DU</title><link rel="stylesheet" href="style.css"></head><body><header class="header"><a class="logo" href="index.html"><span class="gear">⚙</span><span>Orga<strong>DU</strong></span></a><button class="hamb" aria-label="فتح القائمة">☰</button><nav class="nav"><a href="index.html">الرئيسية</a><a href="about.html">عن orga</a><a href="services.html">خدماتنا</a><a href="services.html#pricing">الأسعار</a><a href="about.html#blog">المدونة</a><a class="active" href="contact.html">تواصل معنا</a></nav><a class="login" href="contact.html">♟ تسجيل الدخول</a></header><main class="inner"><section class="contact-banner"><img src="riyadh-growth.png" alt="مكة المكرمة"><div><span class="eyebrow">نحن هنا دائمًا</span><h1>تواصل معنا</h1><p>نسعد بتواصلك معنا، ويسعدنا تقديم الدعم والإجابة عن استفساراتك.</p></div></section><section class="contact-info"><article><span>✉</span><h3>البريد الإلكتروني</h3><a href="mailto:info@orga-du.com">info@orga-du.com</a></article><article><span>☎</span><h3>رقم الجوال</h3><a href="tel:+966555897291">+966 55 589 7291</a><br><a href="tel:+966125411115">+966 12 541 1115</a></article><article><span>⌖</span><h3>موقعنا</h3><p>مكة المكرمة<br>المملكة العربية السعودية</p></article></section><section class="message-layout"><div class="message-intro"><span class="eyebrow">تواصل معنا</span><h2>أرسل لنا رسالة</h2><p>يسعدنا استقبال رسائلك والإجابة عن جميع استفساراتك في أقرب وقت ممكن.</p><div class="socials"><a href="mailto:info@orga-du.com" aria-label="البريد">✉</a><a href="https://x.com/DigitlUpgrade?t=gcnOAG79qL2t-phqIgT1qQ&s=09" aria-label="X">X</a><a href="https://www.instagram.com/digitlupgrade?igshid=NjIwNzIyMDk2Mg%3D%3D" aria-label="إنستغرام">◎</a><a href="tel:+966555897291" aria-label="اتصال">☎</a></div></div><form class="contact-form" id="contactForm"><label>اسم العميل<input name="name" required placeholder="الاسم الكامل"></label><label>البريد الإلكتروني<input name="email" type="email" required placeholder="البريد الإلكتروني"></label><label>رقم الجوال<input name="phone" type="tel" placeholder="رقم الجوال"></label><label>عنوان الرسالة<input name="subject" placeholder="عنوان الرسالة"></label><label class="wide">رسالتك<textarea name="message" rows="4" required placeholder="اكتب رسالتك هنا..."></textarea></label><button class="btn solid" type="submit">إرسال رسالة <span>➤</span></button><p class="form-status" id="formStatus" aria-live="polite"></p></form></section></main><footer class="footer"><span>© ORGA DU</span><span>رؤية 2030 | حلول تقنية</span><a href="index.html">الرئيسية</a></footer><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تواصل معنا - Orga DU</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    :root {
+      --primary-navy: #0c2340;
+      --primary-blue: #1a6cb5;
+      --accent-blue: #2b82d1;
+      --light-bg: #f4f7fb;
+      --card-bg: #eef2f7;
+      --text-dark: #0f2544;
+      --text-muted: #5a6c82;
+      --border-color: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: #ffffff;
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background: #ffffff;
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      direction: ltr;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #0c2340 45%, #2b82d1 45%);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 20px;
+      position: relative;
+      box-shadow: 0 3px 8px rgba(12, 35, 64, 0.2);
+    }
+
+    .logo-text {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-text span {
+      color: var(--accent-blue);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 16px;
+      transition: color 0.3s ease;
+    }
+
+    nav ul li a:hover,
+    nav ul li a.active {
+      color: var(--accent-blue);
+    }
+
+    .login-btn {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      padding: 9px 22px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .login-btn:hover {
+      background-color: var(--primary-blue);
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 310px;
+      background: linear-gradient(90deg, #b8d8f5 0%, #dcecfb 45%, #4a90d9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 40px 8%;
+      overflow: hidden;
+    }
+
+    /* الموجة الزرقاء السفلية والجانبية */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 20% 85%, rgba(255, 255, 255, 0.85) 0%, transparent 55%),
+        linear-gradient(115deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.2) 55%, rgba(14, 77, 146, 0.85) 100%);
+      z-index: 1;
+    }
+
+    .hero-wave-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 45px;
+      background: linear-gradient(90deg, #327ec7 0%, #104c91 65%, #0a366b 100%);
+      clip-path: polygon(0 65%, 35% 35%, 70% 70%, 100% 15%, 100% 100%, 0% 100%);
+      z-index: 3;
+    }
+
+    .hero-image-side {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 48%;
+      z-index: 2;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+      -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,1) 65%, rgba(0,0,0,0) 100%);
+    }
+
+    .hero-image-side img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.92;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 4;
+      max-width: 540px;
+      text-align: center;
+      margin-right: 8%;
+    }
+
+    .hero-subtitle-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--primary-blue);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle-line span {
+      display: inline-block;
+      width: 42px;
+      height: 2px;
+      background-color: var(--primary-blue);
+    }
+
+    .hero-content h1 {
+      font-size: 42px;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 10px;
+    }
+
+    .hero-content p {
+      font-size: 16px;
+      color: #1e3a5f;
+      font-weight: 600;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    /* ================= INFO CARDS SECTION ================= */
+    .info-section {
+      padding: 45px 6% 35px;
+      background-color: #ffffff;
+    }
+
+    .info-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .info-card {
+      background-color: var(--card-bg);
+      border: 1.5px solid #9db4ce;
+      border-radius: 16px;
+      padding: 24px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(12, 35, 64, 0.08);
+    }
+
+    .info-icon {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      background-color: #d6e2f0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary-navy);
+      font-size: 24px;
+    }
+
+    .info-details {
+      text-align: center;
+      flex: 1;
+    }
+
+    .info-details h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 4px;
+    }
+
+    .info-details p {
+      font-size: 15px;
+      color: #243b55;
+      font-weight: 600;
+      direction: ltr;
+    }
+
+    .info-details p.rtl-text {
+      direction: rtl;
+    }
+
+    .info-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-blue);
+      text-decoration: none;
+      transition: gap 0.2s ease;
+    }
+
+    .info-link:hover {
+      gap: 10px;
+      text-decoration: underline;
+    }
+
+    /* ================= CONTACT FORM SECTION ================= */
+    .contact-form-wrapper {
+      background-color: #f3f6fa;
+      padding: 40px 6% 55px;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .contact-box {
+      max-width: 1060px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(15, 37, 68, 0.06);
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    .form-side {
+      padding: 36px 42px;
+    }
+
+    .form-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .form-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .form-title-row h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary-navy);
+    }
+
+    .form-title-row .line-dot {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .form-title-row .line-dot::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--accent-blue);
+      border-radius: 50%;
+    }
+
+    .form-title-row .line-dot::after {
+      content: "";
+      width: 45px;
+      height: 2px;
+      background: var(--accent-blue);
+    }
+
+    .form-header p {
+      font-size: 15px;
+      color: #334e68;
+      font-weight: 600;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .form-row-2 .input-group {
+      margin-bottom: 0;
+    }
+
+    .input-group i {
+      position: absolute;
+      right: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--primary-navy);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .input-group.textarea-group i {
+      top: 18px;
+      transform: none;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      background-color: #eef2f6;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 13px 42px 13px 16px;
+      font-size: 14px;
+      color: var(--text-dark);
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    .input-group textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      background-color: #ffffff;
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(43, 130, 209, 0.12);
+    }
+
+    .submit-btn {
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      border: none;
+      padding: 12px 34px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 6px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-blue);
+      transform: translateY(-2px);
+    }
+
+    #formFeedback {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #15803d;
+      display: none;
+    }
+
+    /* الجانب البصري للنموذج (الظرف والطائرة الورقية) */
+    .graphic-side {
+      background: linear-gradient(145deg, #2176c7 0%, #0d4b8c 55%, #092c54 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      overflow: hidden;
+    }
+
+    .graphic-side::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .graphic-side::after {
+      content: "";
+      position: absolute;
+      bottom: -30px;
+      left: -30px;
+      width: 280px;
+      height: 140px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      transform: rotate(-15deg);
+    }
+
+    .envelope-illustration {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 290px;
+      text-align: center;
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      position: relative;
+      background: #ffffff;
+      padding: 35px 6% 30px;
+      overflow: hidden;
+    }
+
+    /* التموج الأزرق أعلى يسار الفوتر */
+    .footer-wave-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 75px;
+      background: linear-gradient(135deg, #1b6ec2 0%, #6cb2eb 65%, transparent 100%);
+      clip-path: polygon(0 0, 100% 0, 65% 45%, 0 100%);
+      opacity: 0.85;
+    }
+
+    .footer-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding-top: 20px;
+    }
+
+    .social-block {
+      text-align: center;
+    }
+
+    .social-block h4 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 12px;
+    }
+
+    .social-icons {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .social-icons a {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--primary-navy);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .social-icons a:hover {
+      background-color: var(--accent-blue);
+      transform: translateY(-3px);
+    }
+
+    .badges-block {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+    }
+
+    .badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* شعار رؤية 2030 مبسط */
+    .vision-badge {
+      color: #5b6770;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .vision-badge .v-top {
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+
+    .vision-badge .v-num {
+      font-size: 28px;
+      color: #3d4852;
+    }
+
+    .vision-badge .v-sub {
+      font-size: 9px;
+      color: #7b8794;
+    }
+
+    /* شعار ضريبة القيمة المضافة */
+    .vat-badge {
+      border: 2px solid #166534;
+      border-radius: 6px;
+      overflow: hidden;
+      width: 68px;
+      font-weight: 800;
+    }
+
+    .vat-badge .vat-ar {
+      background: #166534;
+      color: #ffffff;
+      font-size: 10px;
+      padding: 4px 2px;
+      line-height: 1.25;
+    }
+
+    .vat-badge .vat-en {
+      background: #eab308;
+      color: #1e293b;
+      font-size: 13px;
+      padding: 2px 0;
+      letter-spacing: 1px;
+    }
+
+    /* شعار هيئة الزكاة والضريبة والجمارك */
+    .zatca-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .zatca-shield {
+      width: 44px;
+      height: 48px;
+      background: linear-gradient(135deg, #2563eb 0%, #10b981 100%);
+      clip-path: polygon(50% 0%, 100% 20%, 88% 78%, 50% 100%, 12% 78%, 0% 20%);
+      opacity: 0.85;
+    }
+
+    .zatca-text {
+      font-size: 11px;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.2;
+    }
+
+    .zatca-text span {
+      display: block;
+      font-size: 8px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 960px) {
+      nav ul {
+        display: none;
+      }
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-box {
+        grid-template-columns: 1fr;
+      }
+      .graphic-side {
+        min-height: 220px;
+      }
+      .hero-image-side {
+        width: 100%;
+        opacity: 0.25;
+      }
+      .hero-content {
+        margin: 0 auto;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .form-side {
+        padding: 26px 20px;
+      }
+      .footer-container {
+        flex-direction: column;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الهيدر -->
+  <header>
+    <a href="#" class="logo">
+      <div class="logo-icon">D</div>
+      <div class="logo-text">Orga <span>DU</span></div>
+    </a>
+
+    <nav>
+      <ul>
+        <li><a href="#">الرئيسية</a></li>
+        <li><a href="#">عن orga</a></li>
+        <li><a href="#">خدماتنا</a></li>
+        <li><a href="#">الأسعار</a></li>
+        <li><a href="#">المدونة</a></li>
+        <li><a href="#" class="active">تواصل معنا</a></li>
+      </ul>
+    </nav>
+
+    <a href="#" class="login-btn">
+      <i class="fa-solid fa-user"></i>
+      <span>تسجيل الدخول</span>
+    </a>
+  </header>
+
+  <!-- قسم البانر العلوي (Hero) -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-subtitle-line">
+        <span></span>
+        نحن هنا دائماً
+        <span></span>
+      </div>
+      <h1>تواصل معنا</h1>
+      <p>نحن سعداء بالتواصل معك والإجابة على استفساراتك ومساعدتك في كل ماتحتاجه.</p>
+    </div>
+
+    <div class="hero-image-side">
+      <!-- استبدلي الرابط بصورة برج الساعة في مكة المكرمة من مجلد مشروعك -->
+      <img src="https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=1000&q=80" alt="مكة المكرمة">
+    </div>
+
+    <div class="hero-wave-bottom"></div>
+  </section>
+
+  <!-- بطاقات معلومات التواصل -->
+  <section class="info-section">
+    <div class="info-grid">
+      
+      <!-- البريد الإلكتروني -->
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-envelope"></i>
+        </div>
+        <div class="info-details">
+          <h3>البريد الألكتروني</h3>
+          <p>info@orga-du.com</p>
+          <a href="mailto:info@orga-du.com" class="info-link">
+            <span>راسلنا عبر البريد</span>
+            <i class="fa-solid fa-arrow-left-long"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- رقم الجوال -->
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-phone"></i>
+        </div>
+        <div class="info-details">
+          <h3>رقم الجوال</h3>
+          <p>+966 55 589 2917</p>
+          <p>+966 12 541 1115</p>
+          <a href="tel:+966555892917" class="info-link">
+            <span>اتصل بنا</span>
+            <i class="fa-solid fa-arrow-left-long"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- موقعنا -->
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-location-dot"></i>
+        </div>
+        <div class="info-details">
+          <h3>موقعنا</h3>
+          <p class="rtl-text">مكة المكرمة<br>المملكة العربية السعودية</p>
+          <a href="https://maps.google.com/?q=Makkah+Saudi+Arabia" target="_blank" class="info-link">
+            <span>عرض الموقع عبر الخريطة</span>
+            <i class="fa-solid fa-arrow-left-long"></i>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- قسم نموذج الإرسال -->
+  <section class="contact-form-wrapper">
+    <div class="contact-box">
+      
+      <!-- جهة النموذج -->
+      <div class="form-side">
+        <div class="form-header">
+          <div class="form-title-row">
+            <h2>أرسل لنا رسالة</h2>
+            <span class="line-dot"></span>
+          </div>
+          <p>أخبرنا بما تحتاجة سنقوم بالرد عليك في أقرب وقت ممكن.</p>
+        </div>
+
+        <form id="contactForm">
+          <div class="form-row-2">
+            <div class="input-group">
+              <i class="fa-solid fa-user"></i>
+              <input type="text" id="fullName" placeholder="الأسم الكامل *" required />
+            </div>
+            <div class="input-group">
+              <i class="fa-solid fa-envelope"></i>
+              <input type="email" id="email" placeholder="البريد الإلكتروني *" required />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <i class="fa-solid fa-phone"></i>
+            <input type="tel" id="phone" placeholder="رقم الجوال *" required />
+          </div>
+
+          <div class="input-group textarea-group">
+            <i class="fa-solid fa-comment-dots"></i>
+            <textarea id="message" placeholder="رسالتك..." required></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn">
+            <span>إرسال رسالة</span>
+            <i class="fa-solid fa-paper-plane"></i>
+          </button>
+
+          <div id="formFeedback">تم إرسال رسالتك بنجاح! سنتواصل معك في أقرب وقت.</div>
+        </form>
+      </div>
+
+      <!-- جهة الرسم التوضيحي -->
+      <div class="graphic-side">
+        <div class="envelope-illustration">
+          <svg viewBox="0 0 320 260" width="100%" xmlns="http://www.w3.org/2000/svg">
+            <!-- مسار منقط -->
+            <path d="M 45 195 Q 110 245, 210 205 T 280 85" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="2.5" stroke-dasharray="6,6" />
+            <!-- طائرة ورقية -->
+            <g transform="translate(245, 35) rotate(-12)">
+              <polygon points="0,25 48,0 32,42 20,28" fill="#ffffff" />
+              <polygon points="20,28 48,0 25,36" fill="#cbd5e1" />
+            </g>
+            <!-- ظرف الرسالة -->
+            <g transform="translate(75, 78) rotate(-14)">
+              <rect x="0" y="0" width="150" height="102" rx="14" fill="#d8e8fa" stroke="#ffffff" stroke-width="3" />
+              <path d="M 4 6 L 75 58 L 146 6" fill="none" stroke="#1e5fa8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 6 96 L 54 52 M 144 96 L 96 52" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- الفوتر -->
+  <footer>
+    <div class="footer-wave-top"></div>
+
+    <div class="footer-container">
+      <!-- أيقونات التواصل -->
+      <div class="social-block">
+        <h4>تواصل معنا</h4>
+        <div class="social-icons">
+          <a href="tel:+966555892917" aria-label="اتصال"><i class="fa-solid fa-phone"></i></a>
+          <a href="#" aria-label="انستقرام"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="إكس"><i class="fa-brands fa-x-twitter"></i></a>
+          <a href="mailto:info@orga-du.com" aria-label="بريد"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+
+      <!-- الشعارات الرسمية -->
+      <div class="badges-block">
+        <!-- رؤية 2030 -->
+        <div class="badge-item vision-badge">
+          <div class="v-top">رؤية VISION</div>
+          <div class="v-num">2030</div>
+          <div class="v-sub">المملكة العربية السعودية</div>
+        </div>
+
+        <!-- ضريبة القيمة المضافة -->
+        <div class="badge-item vat-badge">
+          <div class="vat-ar">ضريبة<br>القيمة<br>المضافة</div>
+          <div class="vat-en">VAT</div>
+        </div>
+
+        <!-- هيئة الزكاة والضريبة والجمارك -->
+        <div class="badge-item zatca-badge">
+          <div class="zatca-shield"></div>
+          <div class="zatca-text">
+            هيئة الزكاة والضريبة والجمارك
+            <span>Zakat, Tax and Customs Authority</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- كود JavaScript للتفاعل مع النموذج -->
+  <script>
+    const contactForm = document.getElementById('contactForm');
+    const feedback = document.getElementById('formFeedback');
+
+    contactForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      feedback.style.display = 'block';
+      contactForm.reset();
+
+      setTimeout(() => {
+        feedback.style.display = 'none';
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>
