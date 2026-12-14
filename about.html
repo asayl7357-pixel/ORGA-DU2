@@ -116,7 +116,7 @@ header.header {
 
 .hero {
     min-height: 230px;
-    background: linear-gradient(90deg,#f5f9ffdd,#eaf3ffcc),url('cloud-solutions.png') center/cover;
+    background: linear-gradient(90deg, #f5f9ffdd, #eaf3ffcc), url('cloud-solutions.png') center/cover;
     display: flex;
     align-items: center;
     padding: 30px 5%;
@@ -201,7 +201,7 @@ h2 {
 
 .values-list {
     display: grid;
-    grid-template-columns: repeat(5,1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 15px;
     margin-top: 25px;
 }
@@ -269,8 +269,7 @@ footer {
 
 /* توافق الشريط مع الجوال */
 
-@media(max-width:850px) {
-
+@media(max-width: 850px) {
     header.header {
         flex-wrap: wrap;
         padding: 10px 14px;
@@ -306,8 +305,7 @@ footer {
     }
 }
 
-@media(max-width:650px) {
-
+@media(max-width: 650px) {
     .hero {
         min-height: 200px;
     }
@@ -326,7 +324,7 @@ footer {
     }
 
     .values-list {
-        grid-template-columns: repeat(3,1fr);
+        grid-template-columns: repeat(3, 1fr);
     }
 
     .journey {
@@ -342,110 +340,102 @@ footer {
 
 <body>
 
-<!-- الشريط العلوي -->
-
+<!-- الشريط العلوي الموحد -->
 <header class="header">
-
-<a class="logo" href="index.html">
+  <a class="logo" href="index.html">
     <span class="gear">◉</span>
     <span>Orga<strong>DU</strong></span>
-</a>
+  </a>
 
-<button class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
+  <button type="button" class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
-<nav class="nav">
+  <nav class="nav">
     <a href="index.html">الرئيسية</a>
     <a class="active" href="about.html">عن ORGA</a>
     <a href="services.html">خدماتنا</a>
     <a href="services.html#pricing">الأسعار</a>
     <a href="about.html#blog">المدونة</a>
     <a href="contact.html">تواصل معنا</a>
-</nav>
+  </nav>
 
-<a class="login" href="contact.html">♟ تسجيل الدخول</a>
-
+  <a class="login" href="contact.html">♟ تسجيل الدخول</a>
 </header>
 
 <!-- محتوى الصفحة -->
-
 <section class="hero">
-<div class="hero-text">
-<h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
-<p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
-</div>
+  <div class="hero-text">
+    <h1>شريكك المثالي<br>في رحلة النجاح الرقمي</h1>
+    <p>نقدم حلولاً برمجية وتقنية متكاملة تساعد الشركات والمؤسسات على تطوير أعمالها وتحقيق أهدافها.</p>
+  </div>
 </section>
 
 <section class="about-intro">
-<h2>من نحن</h2>
-<p>شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
+  <h2>من نحن</h2>
+  <p>شركة ORGA DU شركة متخصصة في مجال تكنولوجيا المعلومات وتطوير الحلول البرمجية. نسعى إلى تقديم خدمات تقنية مبتكرة تساعد الشركات والمؤسسات على تحسين أدائها وتسهيل عملياتها.</p>
 
-<div class="vision">
+  <div class="vision">
+    <div class="info">
+      <div class="icon">◉</div>
+      <div>
+        <h3>رؤيتنا</h3>
+        <p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
+      </div>
+    </div>
 
-<div class="info">
-<div class="icon">◉</div>
-<div>
-<h3>رؤيتنا</h3>
-<p>أن نكون من الشركات الرائدة في تقديم الحلول التقنية والبرمجية المبتكرة.</p>
-</div>
-</div>
-
-<div class="info">
-<div class="icon">🚀</div>
-<div>
-<h3>رسالتنا</h3>
-<p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
-</div>
-</div>
-
-</div>
+    <div class="info">
+      <div class="icon">🚀</div>
+      <div>
+        <h3>رسالتنا</h3>
+        <p>تمكين الشركات والمؤسسات من تحقيق أهدافها من خلال حلول تقنية متكاملة وفعالة.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="values">
-<h2>قيمنا ومبادئنا</h2>
+  <h2>قيمنا ومبادئنا</h2>
 
-<div class="values-list">
-<div class="value"><b>★</b><p>التميز</p></div>
-<div class="value"><b>◆</b><p>الشراكة</p></div>
-<div class="value"><b>▥</b><p>النمو</p></div>
-<div class="value"><b>♧</b><p>الابتكار</p></div>
-<div class="value"><b>✓</b><p>الأمان</p></div>
-</div>
+  <div class="values-list">
+    <div class="value"><b>★</b><p>التميز</p></div>
+    <div class="value"><b>◆</b><p>الشراكة</p></div>
+    <div class="value"><b>▥</b><p>النمو</p></div>
+    <div class="value"><b>♧</b><p>الابتكار</p></div>
+    <div class="value"><b>✓</b><p>الأمان</p></div>
+  </div>
 </section>
 
 <section class="journey">
-<img src="growth-roadmap.png" alt="رحلتنا">
+  <img src="growth-roadmap.png" alt="رحلتنا">
 
-<div>
-<h2>رحلتنا</h2>
-<p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
-<a class="more" href="services.html">اكتشف المزيد ←</a>
-</div>
+  <div>
+    <h2>رحلتنا</h2>
+    <p>نسعى باستمرار إلى تطوير خدماتنا وتوسيع خبراتنا ومواكبة أحدث التقنيات لتحقيق تطلعات عملائنا.</p>
+    <a class="more" href="services.html">اكتشف المزيد ←</a>
+  </div>
 </section>
 
 <section class="bottom-info">
+  <div>
+    <div class="info">
+      <div class="icon">♟</div>
+      <div>
+        <h2>فريقنا</h2>
+        <p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
+      </div>
+    </div>
+    <a class="more" href="contact.html">تعرف على فريقنا ←</a>
+  </div>
 
-<div>
-<div class="info">
-<div class="icon">♟</div>
-<div>
-<h2>فريقنا</h2>
-<p>يضم فريق ORGA مجموعة من الكفاءات والخبرات المتخصصة في مجال التقنية والبرمجيات، يعملون بروح الفريق لتقديم أفضل الحلول والخدمات.</p>
-</div>
-</div>
-<a class="more" href="contact.html">تعرف على فريقنا ←</a>
-</div>
-
-<div>
-<div class="info">
-<div class="icon">🏆</div>
-<div>
-<h2>إنجازاتنا</h2>
-<p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p>
-</div>
-</div>
-<a class="more" href="services.html">شاهد إنجازاتنا ←</a>
-</div>
-
+  <div>
+    <div class="info">
+      <div class="icon">🏆</div>
+      <div>
+        <h2>إنجازاتنا</h2>
+        <p>نفخر بما نقدمه من حلول تقنية تساهم في نجاح عملائنا وتعزز من مكانتنا في عالم التقنية.</p>
+      </div>
+    </div>
+    <a class="more" href="services.html">شاهد إنجازاتنا ←</a>
+  </div>
 </section>
 
 <footer>ORGA DU | حلول تقنية تصنع الفرق</footer>
@@ -454,12 +444,14 @@ footer {
 const menuButton = document.querySelector('.hamb');
 const navigation = document.querySelector('.nav');
 
-menuButton.addEventListener('click', function() {
+if (menuButton && navigation) {
+  menuButton.addEventListener('click', function() {
     navigation.classList.toggle('show');
 
     const isOpen = navigation.classList.contains('show');
     menuButton.setAttribute('aria-expanded', isOpen);
-});
+  });
+}
 </script>
 
 </body>
