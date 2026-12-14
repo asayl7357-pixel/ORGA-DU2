@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>خدماتنا | ORGA DU</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -20,8 +20,8 @@ body {
     color: #14265f;
 }
 
-/* الشريط العلوي */
-.header {
+/* الشريط العلوي الموحد */
+header.header {
     width: 100%;
     min-height: 62px;
     padding: 7px 22px;
@@ -85,6 +85,11 @@ body {
     font-size: 13px;
     font-weight: 700;
     white-space: nowrap;
+    transition: .3s;
+}
+
+.header .login:hover {
+    background: #078bd0;
 }
 
 .header .hamb {
@@ -332,7 +337,7 @@ body {
 
 /* الجوال */
 @media(max-width:850px) {
-    .header {
+    header.header {
         flex-wrap: wrap;
         padding: 10px 14px;
         gap: 12px;
@@ -345,246 +350,4 @@ body {
     .header .nav {
         display: none;
         width: 100%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0;
-        order: 4;
-    }
-
-    .header .nav.show {
-        display: flex;
-    }
-
-    .header .nav a {
-        padding: 10px;
-        border-bottom: 1px solid #edf1f5;
-        font-size: 13px;
-    }
-
-    .header .login {
-        font-size: 11px;
-        padding: 7px 11px;
-    }
-
-    .services-hero {
-        min-height: 180px;
-        padding: 20px;
-        background-position: center;
-    }
-
-    .hero-content {
-        width: 55%;
-    }
-
-    .hero-content h1 {
-        font-size: 22px;
-    }
-
-    .services-grid {
-        gap: 12px;
-    }
-
-    .service-card {
-        padding: 10px;
-    }
-}
-
-@media(max-width:550px) {
-    .services-hero {
-        min-height: 210px;
-        background-position: 42% center;
-    }
-
-    .hero-content {
-        width: 65%;
-    }
-
-    .hero-content h1 {
-        font-size: 19px;
-    }
-
-    .hero-content p {
-        font-size: 10px;
-    }
-
-    .services-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .why-banner {
-        padding: 15px 10px;
-    }
-
-    .why-features {
-        flex-wrap: wrap;
-    }
-
-    .why-feature {
-        flex: 0 0 50%;
-        margin-bottom: 10px;
-    }
-
-    .closing-content {
-        width: 65%;
-    }
-
-    .closing-content h2 {
-        font-size: 18px;
-    }
-}
-</style>
-</head>
-
-<body>
-
-<!-- الشريط العلوي -->
-<header class="header">
-
-    <a class="logo" href="index.html">
-        <span class="gear">⚙</span>
-        <span>Orga<strong>DU</strong></span>
-    </a>
-
-    <button class="hamb" aria-label="فتح القائمة" aria-expanded="false">☰</button>
-
-    <nav class="nav">
-        <a href="index.html">الرئيسية</a>
-        <a href="about.html">عن ORGA</a>
-        <a href="services.html" class="active">خدماتنا</a>
-        <a href="services.html#pricing">الأسعار</a>
-        <a href="about.html#blog">المدونة</a>
-        <a href="contact.html">تواصل معنا</a>
-    </nav>
-
-    <a class="login" href="contact.html">♟ تسجيل الدخول</a>
-
-</header>
-
-<!-- الواجهة الرئيسية -->
-<section class="services-hero">
-    <div class="hero-content">
-        <span class="hero-tag">خدماتنا</span>
-
-        <h1>
-            حلول متكاملة
-            <span>لدعم نمو أعمالك</span>
-        </h1>
-
-        <p>
-            نقدم مجموعة من الخدمات التقنية المتخصصة المصممة لتلبية احتياجاتك،
-            وتعزيز كفاءة أعمالك وتحقيق أهدافك بكل سهولة.
-        </p>
-
-        <a href="#services" class="hero-btn">اكتشف خدماتنا</a>
-    </div>
-</section>
-
-<!-- خدماتنا -->
-<section class="services-section" id="services">
-
-    <div class="section-label">OUR SERVICES</div>
-
-    <h2 class="section-title">خدماتنا</h2>
-
-    <p class="section-description">
-        مجموعة من الخدمات الاحترافية التي تساعدك على إدارة أعمالك بكفاءة وفعالية.
-    </p>
-
-    <div class="services-grid">
-
-        <div class="service-card">
-            <div class="service-icon">▱</div>
-            <div class="service-info">
-                <h3>تهيئة الأنظمة</h3>
-                <p>إعداد الأنظمة بما يتناسب مع طبيعة عملك واحتياجاتك.</p>
-                <a href="contact.html">معرفة المزيد ←</a>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">◉</div>
-            <div class="service-info">
-                <h3>الدعم الفني</h3>
-                <p>مساندة سريعة وحلول فعالة لكل استفساراتك التقنية.</p>
-                <a href="contact.html">معرفة المزيد ←</a>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">♟</div>
-            <div class="service-info">
-                <h3>التدريب</h3>
-                <p>برامج تدريبية متخصصة لتمكين فريق عملك من استخدام الأنظمة.</p>
-                <a href="contact.html">معرفة المزيد ←</a>
-            </div>
-        </div>
-
-        <div class="service-card">
-            <div class="service-icon">●</div>
-            <div class="service-info">
-                <h3>الاستشارات التقنية</h3>
-                <p>استشارات متخصصة لمساعدتك في اتخاذ القرار التقني الأمثل.</p>
-                <a href="contact.html">معرفة المزيد ←</a>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- لماذا ORGA DU -->
-<section class="why-banner">
-
-    <h2 class="why-title">لماذا ORGA DU؟</h2>
-
-    <div class="why-features">
-
-        <div class="why-feature">
-            <span class="feature-icon">♢</span>
-            <p>أمان عالٍ<br>وموثوقية تامة</p>
-        </div>
-
-        <div class="why-feature">
-            <span class="feature-icon">ϟ</span>
-            <p>دعم سريع<br>ومستمر</p>
-        </div>
-
-        <div class="why-feature">
-            <span class="feature-icon">☆</span>
-            <p>كفاءة عالية<br>في حلول الأعمال</p>
-        </div>
-
-        <div class="why-feature">
-            <span class="feature-icon">♧</span>
-            <p>شراكات تقنية<br>لنجاحك</p>
-        </div>
-
-    </div>
-</section>
-
-<!-- البنر الختامي -->
-<section class="closing-banner">
-
-    <div class="closing-content">
-        <h2>حلول تقنية <span>تصنع الفرق</span></h2>
-        <p>نبتكر حلولاً رقمية تساعد أعمالك على التطور والنمو.</p>
-    </div>
-
-</section>
-
-<footer class="footer">
-    © 2026 ORGA DU - جميع الحقوق محفوظة
-</footer>
-
-<script>
-const menuButton = document.querySelector('.hamb');
-const navigation = document.querySelector('.nav');
-
-menuButton.addEventListener('click', function() {
-    const isOpen = navigation.classList.toggle('show');
-    menuButton.setAttribute('aria-expanded', isOpen);
-});
-</script>
-
-</body>
-</html>
+        flex-direction
