@@ -1,0 +1,14 @@
+(() => {
+ const slides=[
+  {img:'assets/images/hero-dashboard.jpg',kicker:'مرحبًا بكم في عالم الأعمال الذكية',title:'لحلول الأعمال ORGA',desc:'نطلق لنظام المحاسبة والمستودعات أون لاين رسميًا في 2026. نركز على ابتكار برامج مميزة ومتكاملة تناسب أنشطتكم التجارية الفريدة، لتجربة استخدام سهلة وعملية.'},
+  {img:'assets/images/hero-clinic.jpg',kicker:'حلول متخصصة للقطاع الصحي',title:'نظام ORGA للعيادات والمستشفيات والمراكز الطبية',desc:'من العيادة التخصصية إلى المستشفى الكامل: المرضى والمواعيد والملفات الطبية والمختبر والصيدلية والتنويم والعمليات في منظومة واحدة.'},
+  {img:'assets/images/hero-construction.jpg',kicker:'منصة متخصصة لإدارة المشاريع والمقاولات',title:'نظام متكامل لشركات المقاولات',desc:'من العقد إلى التسليم: المشاريع والعقود والمناقصات والمستخلصات والتكاليف والجودة والسلامة والمشتريات في مكان واحد.'},
+  {img:'assets/images/hero-bookings.jpg',kicker:'منصة متكاملة للحجوزات والاشتراكات',title:'نظام إدارة الحجوزات والاشتراكات',desc:'نظّم الحجوزات والاشتراكات والمدفوعات ومتابعة العملاء من خلال منصة سهلة تساعدك على إدارة أعمالك بكفاءة.'}
+ ];
+ const image=document.querySelector('#heroImage');
+ if(image){let current=0,timer;const title=document.querySelector('#heroTitle'),desc=document.querySelector('#heroDesc'),kicker=document.querySelector('#heroKicker'),count=document.querySelector('#slideCount'),dots=[...document.querySelectorAll('.dot')];
+ const show=(i)=>{current=(i+slides.length)%slides.length;const s=slides[current];image.style.opacity=0;setTimeout(()=>{image.src=s.img;image.alt=s.title;image.style.opacity=1},160);title.textContent=s.title;desc.textContent=s.desc;kicker.textContent=s.kicker;count.textContent=String(current+1).padStart(2,'0')+' / 04';dots.forEach((d,n)=>d.classList.toggle('selected',n===current));};
+ const restart=()=>{clearInterval(timer);timer=setInterval(()=>show(current+1),4000)};document.querySelector('#next')?.addEventListener('click',()=>{show(current+1);restart()});document.querySelector('#prev')?.addEventListener('click',()=>{show(current-1);restart()});dots.forEach((d,i)=>d.addEventListener('click',()=>{show(i);restart()}));restart();}
+ document.querySelector('.hamb')?.addEventListener('click',()=>document.querySelector('.nav')?.classList.toggle('open'));
+ document.querySelector('#contactForm')?.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent(f.get('subject')||'رسالة من موقع ORGA DU');const body=encodeURIComponent(`الاسم: ${f.get('name')}\nالبريد: ${f.get('email')}\nالجوال: ${f.get('phone')}\n\nالرسالة:\n${f.get('message')}`);document.querySelector('#formStatus').textContent='سيتم فتح تطبيق البريد لإرسال رسالتك.';location.href=`mailto:info@orga-du.com?subject=${subject}&body=${body}`;});
+})();
