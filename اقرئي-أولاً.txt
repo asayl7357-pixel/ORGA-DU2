@@ -1,0 +1,22 @@
+ملفات موقع ORGA DU المعدلة
+
+1) ضعي ملفات HTML وملفي style.css و script.js في جذر المستودع نفسه.
+2) أنشئي مجلداً اسمه assets (إذا لم يكن موجوداً).
+3) ضعي الصور الاثنتي عشرة داخله بهذه الأسماء:
+dashboard-orga
+contact-mail
+construction
+cloud-solutions
+business-dashboard
+blue-wave
+accounting-team
+security
+riyadh-growth
+medical
+growth-roadmap
+digital-solutions
+
+الكود يجرب تلقائياً الامتدادات: png ثم jpg ثم jpeg ثم webp.
+لا تغيّري أسماء الصور، فقط تأكدي أن الاسم قبل الامتداد مطابق تماماً.
+الصفحات: index.html، about.html، services.html، contact.html.
+ملاحظة: النصوص التعريفية في الصفحات صيغت اعتماداً على التصميم، ويمكن تعديلها لتطابق نصوص الجهة حرفياً إذا زودتيني بها.
