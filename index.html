@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ORGA DU</title>
+<link rel="stylesheet" href="style.css">
 
 <style>
 * {
@@ -14,39 +15,6 @@
 
 body {
   font-family: Arial, sans-serif;
-}
-
-/* الهيدر */
-header {
-  height: 85px;
-  background: white;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 40px;
-  position: relative;
-  z-index: 10;
-}
-
-.logo {
-  font-size: 28px;
-  font-weight: bold;
-  color: #087fc0;
-}
-
-nav a {
-  color: #102b59;
-  text-decoration: none;
-  margin: 12px;
-  font-weight: bold;
-}
-
-.login {
-  background: #102b59;
-  color: white;
-  padding: 12px 22px;
-  border-radius: 25px;
-  text-decoration: none;
 }
 
 /* السلايدر كامل الشاشة */
@@ -163,14 +131,6 @@ nav a {
 }
 
 @media(max-width:700px) {
-  header {
-    padding: 15px;
-  }
-
-  nav, .login {
-    display: none;
-  }
-
   .slider {
     height: calc(100vh - 70px);
   }
@@ -194,16 +154,21 @@ nav a {
 <body>
 
 <header>
-  <div class="logo">⚙ ORGA DU</div>
-
-  <nav>
-    <a href="index.html">الرئيسية</a>
-    <a href="about.html">عن ORGA</a>
-    <a href="services.html">خدماتنا</a>
-    <a href="contact.html">تواصل معنا</a>
-  </nav>
-
-  <a href="#" class="login">تسجيل الدخول</a>
+  <div class="container head">
+    <a class="brand" href="index.html">
+      <span class="gear">⚙</span> ORGA<b>DU</b>
+    </a>
+    <button class="menu" aria-label="فتح القائمة">☰</button>
+    <nav class="nav">
+      <a class="active" href="index.html">الرئيسية</a>
+      <a href="about.html">عن ORGA</a>
+      <a href="services.html">خدماتنا</a>
+      <a href="#pricing">الأسعار</a>
+      <a href="#blog">المدونة</a>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <button class="login" data-login>تسجيل الدخول</button>
+  </div>
 </header>
 
 <section class="slider">
@@ -266,6 +231,24 @@ nav a {
 
 </section>
 
+<div class="modal" id="loginModal">
+  <div class="modal-box">
+    <button class="close" data-close>×</button>
+    <h2>تسجيل الدخول</h2>
+    <p>واجهة الدخول جاهزة للربط بنظام حسابات الموقع.</p>
+    <div class="field">
+      <label>البريد الإلكتروني</label>
+      <input type="email" placeholder="name@example.com">
+    </div>
+    <div class="field">
+      <label>كلمة المرور</label>
+      <input type="password" placeholder="••••••••">
+    </div>
+    <button class="primary" onclick="alert('يلزم ربط الموقع بخدمة حسابات لتفعيل تسجيل الدخول.')">دخول</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
 <script>
 let current = 0;
 
