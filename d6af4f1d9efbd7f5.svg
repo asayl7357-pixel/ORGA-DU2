@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="434.04" height="468.946" viewBox="0 0 434.04 468.946" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Star 2" filter="url(#filter0_g_0_6)">
+<path d="M217.02 19.2L291.598 139.747L414.84 183.654L337.69 302.063L339.279 449.746L217.02 402.38L94.7604 449.746L96.3497 302.063L19.2 183.654L142.442 139.747L217.02 19.2Z" fill="#D0E6F4"/>
+</g>
+<defs>
+<filter id="filter0_g_0_6" x="0" y="0" width="434.04" height="468.946" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.14925374090671539 0.14925374090671539" numOctaves="3" seed="3522" />
+<feDisplacementMap in="shape" scale="38.400001525878906" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_6">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+</filter>
+</defs>
+</svg>
