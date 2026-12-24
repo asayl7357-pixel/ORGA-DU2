@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@font-face { font-family: "Inter:Regular"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Medium"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Semi Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Bold"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Light"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter:Light Italic"; src: url("https://static.figma.com/font/Inter_1") format("woff2"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic:Regular"; src: url("https://static.figma.com/font/NotoSansArabic-VF_2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic:Medium"; src: url("https://static.figma.com/font/NotoSansArabic-VF_2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic:SemiBold"; src: url("https://static.figma.com/font/NotoSansArabic-VF_2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic:Bold"; src: url("https://static.figma.com/font/NotoSansArabic-VF_2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Arabic:Light"; src: url("https://static.figma.com/font/NotoSansArabic-VF_2") format("woff2"); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: "Noto Sans Math:Regular"; src: url("https://static.figma.com/font/NotoSansMath-Regular_1") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Noto Sans Symbols2:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols2-Regular_5") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Noto Sans Symbols:Regular"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Noto Sans Symbols:Bold"; src: url("https://static.figma.com/font/NotoSansSymbols-VF_2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Noto Sans:Regular"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Noto Sans:Bold"; src: url("https://static.figma.com/font/NotoSans-VF_3") format("woff2"); font-weight: 700; font-style: normal; }
+
+@theme {
+  --font-sans: "Inter:Regular", "Noto Sans Arabic:Regular", Arial, sans-serif;
+  --font-medium-face: "Inter:Medium", "Noto Sans Arabic:Medium", Arial, sans-serif;
+  --font-semibold-face: "Inter:Semi Bold", "Noto Sans Arabic:SemiBold", Arial, sans-serif;
+  --font-bold-face: "Inter:Bold", "Noto Sans Arabic:Bold", Arial, sans-serif;
+  --color-ink: #102157;
+  --color-orca: #077dc7;
+  --color-edge: #169bd7;
+  --color-paper: #f5f6f8;
+  --color-ice: #e2eefe;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { background: var(--color-paper); color: var(--color-ink); }
+  b, strong, h1, h2, h3 { font-family: var(--font-bold-face); font-weight: 700; }
+  button, summary, select { cursor: pointer; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
